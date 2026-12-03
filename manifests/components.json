@@ -54,25 +54,25 @@
         {
           "id": "components-chip--playground",
           "name": "Песочница",
-          "snippet": "const Playground = (args) => {\n  const [, updateArgs] = useArgs();\n  return (\n    <Chip\n      state=\"default\" label=\"Чип\"\n      onClick={() => updateArgs({ state: args.state === 'selected' ? 'default' : 'selected' })}\n    />\n  );\n};",
+          "snippet": "const Playground = () => <LiveChip state=\"default\" label=\"Чип\" />;",
           "description": "Меняй свойства в панели ниже или нажми на чип — он выберется"
         },
         {
           "id": "components-chip--all-states",
           "name": "Все состояния",
-          "snippet": "const AllStates = () => (\n  <table className=\"ch-grid\">\n    <thead>\n      <tr>\n        <th />\n        <th>Только текст</th>\n        <th>Иконка слева</th>\n        <th>Селектор</th>\n        <th>Бейдж</th>\n      </tr>\n    </thead>\n    <tbody>\n      {states.map((s) => (\n        <tr key={s}>\n          <th>{s}</th>\n          <td><Chip state={s} label=\"Чип\" /></td>\n          <td><Chip state={s} label=\"Чип\" iconLeft={<Icon name=\"ic_circle\" />} /></td>\n          <td><Chip state={s} label=\"Чип\" iconRight={<Icon name=\"ic_expand_down\" />} /></td>\n          <td><Chip state={s} label=\"Чип\" badge={1} /></td>\n        </tr>\n      ))}\n    </tbody>\n  </table>\n);",
-          "description": "Сетка для сверки с Figma"
+          "snippet": "const AllStates = () => (\n  <table className=\"ch-grid\">\n    <thead>\n      <tr>\n        <th />\n        <th>Только текст</th>\n        <th>Иконка слева</th>\n        <th>Селектор</th>\n        <th>Бейдж</th>\n      </tr>\n    </thead>\n    <tbody>\n      {states.map((s) => (\n        <tr key={s}>\n          <th>{s}</th>\n          <td><LiveChip state={s} label=\"Чип\" /></td>\n          <td><LiveChip state={s} label=\"Чип\" iconLeft={<Icon name=\"ic_circle\" />} /></td>\n          <td><LiveChip state={s} label=\"Чип\" iconRight={<Icon name=\"ic_expand_down\" />} /></td>\n          <td><LiveChip state={s} label=\"Чип\" badge={1} /></td>\n        </tr>\n      ))}\n    </tbody>\n  </table>\n);",
+          "description": "Сетка для сверки с Figma. Чипы нажимаются"
         },
         {
           "id": "components-chip--in-product",
           "name": "Как в продукте",
-          "snippet": "const InProduct = () => {\n  const [period, setPeriod] = useState('Год');\n  const [subjects, setSubjects] = useState<string[]>(['Язык и чтение', 'Навыки XXI века']);\n  const toggle = (x: string) => setSubjects((l) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]));\n  return (\n    <div className=\"ch-cases\">\n      <section>\n        <h3 className=\"text-body-bold\">Единичный выбор</h3>\n        <div className=\"ch-row\">\n          {['Месяц', 'Полгода', 'Год'].map((p) => (\n            <Chip\n              key={p}\n              label={p}\n              state={period === p ? 'selected' : 'default'}\n              badge={p === 'Год' ? 1 : undefined}\n              onClick={() => setPeriod(p)}\n            />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Мультивыбор</h3>\n        <div className=\"ch-row\">\n          {['Математика и логика', 'Язык и чтение', 'Мир вокруг', 'Навыки XXI века'].map((x) => (\n            <Chip key={x} label={x} state={subjects.includes(x) ? 'selected' : 'default'} onClick={() => toggle(x)} />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Выбор даты</h3>\n        <div className=\"ch-row\">\n          <Chip state=\"selected\" label=\"с 14.09.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip state=\"selected\" label=\"по 14.10.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Более сложная фильтрация</h3>\n        <div className=\"ch-row\">\n          <Chip state=\"selected\" label=\"МАОУ СОШ № 5 Тюмени\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip state=\"selected\" label=\"2 «Б»\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip label=\"Кабинет\" />\n          <Chip label=\"Парта\" />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">С иконками</h3>\n        <div className=\"ch-row\">\n          <Chip label=\"Статистика\" iconLeft={<Icon name=\"ic_chart\" />} />\n          <Chip label=\"Ученики\" iconLeft={<Icon name=\"ic_dino_grisha\" />} />\n        </div>\n      </section>\n    </div>\n  );\n};",
+          "snippet": "const InProduct = () => {\n  const [period, setPeriod] = useState('Год');\n  const [subjects, setSubjects] = useState<string[]>(['Язык и чтение', 'Навыки XXI века']);\n  const toggle = (x: string) => setSubjects((l) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]));\n  return (\n    <div className=\"ch-cases\">\n      <section>\n        <h3 className=\"text-body-bold\">Единичный выбор</h3>\n        <div className=\"ch-row\">\n          {['Месяц', 'Полгода', 'Год'].map((p) => (\n            <Chip\n              key={p}\n              label={p}\n              state={period === p ? 'selected' : 'default'}\n              badge={p === 'Год' ? 1 : undefined}\n              onClick={() => setPeriod(p)}\n            />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Мультивыбор</h3>\n        <div className=\"ch-row\">\n          {['Математика и логика', 'Язык и чтение', 'Мир вокруг', 'Навыки XXI века'].map((x) => (\n            <Chip key={x} label={x} state={subjects.includes(x) ? 'selected' : 'default'} onClick={() => toggle(x)} />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Выбор даты</h3>\n        <div className=\"ch-row\">\n          <LiveChip state=\"selected\" label=\"с 14.09.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <LiveChip state=\"selected\" label=\"по 14.10.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Более сложная фильтрация</h3>\n        <div className=\"ch-row\">\n          <LiveChip state=\"selected\" label=\"МАОУ СОШ № 5 Тюмени\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <LiveChip state=\"selected\" label=\"2 «Б»\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <LiveChip label=\"Кабинет\" />\n          <LiveChip label=\"Парта\" />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">С иконками</h3>\n        <div className=\"ch-row\">\n          <LiveChip label=\"Статистика\" iconLeft={<Icon name=\"ic_chart\" />} />\n          <LiveChip label=\"Ученики\" iconLeft={<Icon name=\"ic_dino_grisha\" />} />\n        </div>\n      </section>\n    </div>\n  );\n};",
           "description": "Сценарии из продукта — как во фрейме «Чипы» на странице «🟢 Chips» в Figma. Чипы можно нажимать"
         },
         {
           "id": "components-chip--long-label",
           "name": "Длинный текст",
-          "snippet": "const LongLabel = () => (\n  <Chip label=\"Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки\" />\n);",
+          "snippet": "const LongLabel = () => (\n  <LiveChip label=\"Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки\" />\n);",
           "description": "Длинный текст обрезается, чип не шире 600"
         }
       ],
@@ -97,8 +97,8 @@
         {
           "id": "components-dropdown--all-states",
           "name": "Все состояния",
-          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown key={state} state={state} label=\"Подпись\" caption=\"Подсказка\" options={[{ value: 't', label: 'Текст' }]} />\n    ))}\n  </div>\n);",
-          "description": "Как набор в Figma"
+          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown\n        key={state}\n        label=\"Подпись\"\n        caption=\"Подсказка\"\n        options={gridOptions}\n        defaultValue={state === 'empty' ? undefined : 't'}\n        error={state === 'error_filled'}\n        disabled={state === 'disabled_filled'}\n      />\n    ))}\n  </div>\n);",
+          "description": "Как набор в Figma. Дропдауны настоящие — можно выбирать"
         }
       ],
       "import": "import { Dropdown } from './Dropdown';"
@@ -123,7 +123,7 @@
           "id": "components-input-field--all-primary",
           "name": "Все варианты: primary",
           "snippet": "const AllPrimary = () => <Grid variant=\"primary\" />;",
-          "description": "Как сетка набора в Figma: строки — State, столбцы — Type"
+          "description": "Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить"
         },
         {
           "id": "components-input-field--all-on-color",
@@ -177,31 +177,31 @@
         {
           "id": "components-tabs--playground",
           "name": "Песочница",
-          "snippet": "const Playground = () => {\n  const [, updateArgs] = useArgs();\n  return (\n    <div className=\"tb-360\">\n      <Tabs\n        items={['Предметы', 'ДЗ от учителя']}\n        value={0}\n        onChange={(value) => updateArgs({ value })}\n      />\n    </div>\n  );\n};",
+          "snippet": "const Playground = () => <div className=\"tb-360\">\n  <LiveTabs items={['Предметы', 'ДЗ от учителя']} value={0} />\n</div>;",
           "description": "Меняй табы в панели ниже или нажимай на них"
         },
         {
           "id": "components-tabs--all-items",
           "name": "Все варианты",
-          "snippet": "const AllItems = () => (\n  <div className=\"tb-col\">\n    {sets.map((items) => (\n      <div key={items.length} className=\"tb-328\">\n        <Tabs items={items} value={0} />\n      </div>\n    ))}\n  </div>\n);",
-          "description": "Сетка для сверки с Figma: ширина 328, как у мастера"
+          "snippet": "const AllItems = () => (\n  <div className=\"tb-col\">\n    {sets.map((items) => (\n      <div key={items.length} className=\"tb-328\">\n        <LiveTabs items={items} value={0} />\n      </div>\n    ))}\n  </div>\n);",
+          "description": "Сетка для сверки с Figma: ширина 328, как у мастера. Табы переключаются"
         },
         {
           "id": "components-tabs--in-product",
           "name": "Как в продукте",
-          "snippet": "const InProduct = function Render() {\n  const [{ a = 0, b = 1 }, updateArgs] = useArgs<{ a?: number; b?: number }>();\n  return (\n    <div className=\"tb-col tb-360\">\n      <Tabs items={['Предметы', 'ДЗ от учителя']} value={a} onChange={(v) => updateArgs({ a: v })} />\n      <Tabs items={['Неделя', 'Месяц', 'Год']} value={b} onChange={(v) => updateArgs({ b: v })} />\n    </div>\n  );\n};",
+          "snippet": "const InProduct = () => (\n  <div className=\"tb-col tb-360\">\n    <LiveTabs items={['Предметы', 'ДЗ от учителя']} value={0} />\n    <LiveTabs items={['Неделя', 'Месяц', 'Год']} value={1} />\n  </div>\n);",
           "description": "Как в продукте: «Детальная статистика» и период"
         },
         {
           "id": "components-tabs--long-label",
           "name": "Длинное название",
-          "snippet": "const LongLabel = () => (\n  <div className=\"tb-360\">\n    <Tabs items={['Предметы', 'Домашние задания от учителя', 'Курсы']} value={1} />\n  </div>\n);",
+          "snippet": "const LongLabel = () => (\n  <div className=\"tb-360\">\n    <LiveTabs items={['Предметы', 'Домашние задания от учителя', 'Курсы']} value={1} />\n  </div>\n);",
           "description": "Длинное название — многоточие. Так делать не стоит: сократи название"
         },
         {
           "id": "components-tabs--max-width",
           "name": "Максимальная ширина",
-          "snippet": "const MaxWidth = () => <Tabs items={['Неделя', 'Месяц', 'Год']} value={0} />;",
+          "snippet": "const MaxWidth = () => <LiveTabs items={['Неделя', 'Месяц', 'Год']} value={0} />;",
           "description": "В широком контейнере — не шире 600"
         }
       ],
@@ -277,6 +277,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 100
+    "durationMs": 105
   }
 }

@@ -929,15 +929,7 @@ import { Icon } from '../../icons';</code></pre>
               </div>
               
               <div class="hint">Меняй свойства в панели ниже или нажми на чип — он выберется</div>
-              <pre><code>const Playground = (args) =&gt; {
-  const [, updateArgs] = useArgs();
-  return (
-    &lt;Chip
-      state=&quot;default&quot; label=&quot;Чип&quot;
-      onClick={() =&gt; updateArgs({ state: args.state === &#39;selected&#39; ? &#39;default&#39; : &#39;selected&#39; })}
-    /&gt;
-  );
-};</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;LiveChip state=&quot;default&quot; label=&quot;Чип&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -946,7 +938,7 @@ import { Icon } from '../../icons';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Сетка для сверки с Figma</div>
+              <div class="hint">Сетка для сверки с Figma. Чипы нажимаются</div>
               <pre><code>const AllStates = () =&gt; (
   &lt;table className=&quot;ch-grid&quot;&gt;
     &lt;thead&gt;
@@ -962,10 +954,10 @@ import { Icon } from '../../icons';</code></pre>
       {states.map((s) =&gt; (
         &lt;tr key={s}&gt;
           &lt;th&gt;{s}&lt;/th&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; iconLeft={&lt;Icon name=&quot;ic_circle&quot; /&gt;} /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; badge={1} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; iconLeft={&lt;Icon name=&quot;ic_circle&quot; /&gt;} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; badge={1} /&gt;&lt;/td&gt;
         &lt;/tr&gt;
       ))}
     &lt;/tbody&gt;
@@ -1011,24 +1003,24 @@ import { Icon } from '../../icons';</code></pre>
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;Выбор даты&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;Более сложная фильтрация&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip label=&quot;Кабинет&quot; /&gt;
-          &lt;Chip label=&quot;Парта&quot; /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Кабинет&quot; /&gt;
+          &lt;LiveChip label=&quot;Парта&quot; /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;С иконками&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
-          &lt;Chip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
     &lt;/div&gt;
@@ -1044,7 +1036,7 @@ import { Icon } from '../../icons';</code></pre>
               
               <div class="hint">Длинный текст обрезается, чип не шире 600</div>
               <pre><code>const LongLabel = () =&gt; (
-  &lt;Chip label=&quot;Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки&quot; /&gt;
+  &lt;LiveChip label=&quot;Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки&quot; /&gt;
 );</code></pre>
               
             </div>
@@ -1163,11 +1155,19 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как набор в Figma</div>
+              <div class="hint">Как набор в Figma. Дропдауны настоящие — можно выбирать</div>
               <pre><code>const AllStates = () =&gt; (
   &lt;div className=&quot;if-wide&quot; style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
     {states.map((state) =&gt; (
-      &lt;Dropdown key={state} state={state} label=&quot;Подпись&quot; caption=&quot;Подсказка&quot; options={[{ value: &#39;t&#39;, label: &#39;Текст&#39; }]} /&gt;
+      &lt;Dropdown
+        key={state}
+        label=&quot;Подпись&quot;
+        caption=&quot;Подсказка&quot;
+        options={gridOptions}
+        defaultValue={state === &#39;empty&#39; ? undefined : &#39;t&#39;}
+        error={state === &#39;error_filled&#39;}
+        disabled={state === &#39;disabled_filled&#39;}
+      /&gt;
     ))}
   &lt;/div&gt;
 );</code></pre>
@@ -1287,7 +1287,7 @@ import { InputField } from './InputField';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type</div>
+              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить</div>
               <pre><code>const AllPrimary = () =&gt; &lt;Grid variant=&quot;primary&quot; /&gt;;</code></pre>
               
             </div>
@@ -1529,18 +1529,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">Меняй табы в панели ниже или нажимай на них</div>
-              <pre><code>const Playground = () =&gt; {
-  const [, updateArgs] = useArgs();
-  return (
-    &lt;div className=&quot;tb-360&quot;&gt;
-      &lt;Tabs
-        items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]}
-        value={0}
-        onChange={(value) =&gt; updateArgs({ value })}
-      /&gt;
-    &lt;/div&gt;
-  );
-};</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;div className=&quot;tb-360&quot;&gt;
+  &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={0} /&gt;
+&lt;/div&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1549,12 +1540,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Сетка для сверки с Figma: ширина 328, как у мастера</div>
+              <div class="hint">Сетка для сверки с Figma: ширина 328, как у мастера. Табы переключаются</div>
               <pre><code>const AllItems = () =&gt; (
   &lt;div className=&quot;tb-col&quot;&gt;
     {sets.map((items) =&gt; (
       &lt;div key={items.length} className=&quot;tb-328&quot;&gt;
-        &lt;Tabs items={items} value={0} /&gt;
+        &lt;LiveTabs items={items} value={0} /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -1568,15 +1559,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">Как в продукте: «Детальная статистика» и период</div>
-              <pre><code>const InProduct = function Render() {
-  const [{ a = 0, b = 1 }, updateArgs] = useArgs&lt;{ a?: number; b?: number }&gt;();
-  return (
-    &lt;div className=&quot;tb-col tb-360&quot;&gt;
-      &lt;Tabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={a} onChange={(v) =&gt; updateArgs({ a: v })} /&gt;
-      &lt;Tabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={b} onChange={(v) =&gt; updateArgs({ b: v })} /&gt;
-    &lt;/div&gt;
-  );
-};</code></pre>
+              <pre><code>const InProduct = () =&gt; (
+  &lt;div className=&quot;tb-col tb-360&quot;&gt;
+    &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={0} /&gt;
+    &lt;LiveTabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={1} /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1588,7 +1576,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               <div class="hint">Длинное название — многоточие. Так делать не стоит: сократи название</div>
               <pre><code>const LongLabel = () =&gt; (
   &lt;div className=&quot;tb-360&quot;&gt;
-    &lt;Tabs items={[&#39;Предметы&#39;, &#39;Домашние задания от учителя&#39;, &#39;Курсы&#39;]} value={1} /&gt;
+    &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;Домашние задания от учителя&#39;, &#39;Курсы&#39;]} value={1} /&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -1600,7 +1588,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">В широком контейнере — не шире 600</div>
-              <pre><code>const MaxWidth = () =&gt; &lt;Tabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={0} /&gt;;</code></pre>
+              <pre><code>const MaxWidth = () =&gt; &lt;LiveTabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={0} /&gt;;</code></pre>
               
             </div>
         </div>
@@ -2439,15 +2427,7 @@ import { Icon } from '../../icons';</code></pre>
               </div>
               
               <div class="hint">Меняй свойства в панели ниже или нажми на чип — он выберется</div>
-              <pre><code>const Playground = (args) =&gt; {
-  const [, updateArgs] = useArgs();
-  return (
-    &lt;Chip
-      state=&quot;default&quot; label=&quot;Чип&quot;
-      onClick={() =&gt; updateArgs({ state: args.state === &#39;selected&#39; ? &#39;default&#39; : &#39;selected&#39; })}
-    /&gt;
-  );
-};</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;LiveChip state=&quot;default&quot; label=&quot;Чип&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -2456,7 +2436,7 @@ import { Icon } from '../../icons';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Сетка для сверки с Figma</div>
+              <div class="hint">Сетка для сверки с Figma. Чипы нажимаются</div>
               <pre><code>const AllStates = () =&gt; (
   &lt;table className=&quot;ch-grid&quot;&gt;
     &lt;thead&gt;
@@ -2472,10 +2452,10 @@ import { Icon } from '../../icons';</code></pre>
       {states.map((s) =&gt; (
         &lt;tr key={s}&gt;
           &lt;th&gt;{s}&lt;/th&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; iconLeft={&lt;Icon name=&quot;ic_circle&quot; /&gt;} /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;Chip state={s} label=&quot;Чип&quot; badge={1} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; iconLeft={&lt;Icon name=&quot;ic_circle&quot; /&gt;} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveChip state={s} label=&quot;Чип&quot; badge={1} /&gt;&lt;/td&gt;
         &lt;/tr&gt;
       ))}
     &lt;/tbody&gt;
@@ -2521,24 +2501,24 @@ import { Icon } from '../../icons';</code></pre>
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;Выбор даты&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;Более сложная фильтрация&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-          &lt;Chip label=&quot;Кабинет&quot; /&gt;
-          &lt;Chip label=&quot;Парта&quot; /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Кабинет&quot; /&gt;
+          &lt;LiveChip label=&quot;Парта&quot; /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
       &lt;section&gt;
         &lt;h3 className=&quot;text-body-bold&quot;&gt;С иконками&lt;/h3&gt;
         &lt;div className=&quot;ch-row&quot;&gt;
-          &lt;Chip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
-          &lt;Chip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
+          &lt;LiveChip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
         &lt;/div&gt;
       &lt;/section&gt;
     &lt;/div&gt;
@@ -2554,7 +2534,7 @@ import { Icon } from '../../icons';</code></pre>
               
               <div class="hint">Длинный текст обрезается, чип не шире 600</div>
               <pre><code>const LongLabel = () =&gt; (
-  &lt;Chip label=&quot;Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки&quot; /&gt;
+  &lt;LiveChip label=&quot;Очень длинный текст чипа, который упирается в максимальную ширину и обрезается многоточием в конце строки&quot; /&gt;
 );</code></pre>
               
             </div>
@@ -2673,11 +2653,19 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как набор в Figma</div>
+              <div class="hint">Как набор в Figma. Дропдауны настоящие — можно выбирать</div>
               <pre><code>const AllStates = () =&gt; (
   &lt;div className=&quot;if-wide&quot; style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
     {states.map((state) =&gt; (
-      &lt;Dropdown key={state} state={state} label=&quot;Подпись&quot; caption=&quot;Подсказка&quot; options={[{ value: &#39;t&#39;, label: &#39;Текст&#39; }]} /&gt;
+      &lt;Dropdown
+        key={state}
+        label=&quot;Подпись&quot;
+        caption=&quot;Подсказка&quot;
+        options={gridOptions}
+        defaultValue={state === &#39;empty&#39; ? undefined : &#39;t&#39;}
+        error={state === &#39;error_filled&#39;}
+        disabled={state === &#39;disabled_filled&#39;}
+      /&gt;
     ))}
   &lt;/div&gt;
 );</code></pre>
@@ -2797,7 +2785,7 @@ import { InputField } from './InputField';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type</div>
+              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить</div>
               <pre><code>const AllPrimary = () =&gt; &lt;Grid variant=&quot;primary&quot; /&gt;;</code></pre>
               
             </div>
@@ -3039,18 +3027,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">Меняй табы в панели ниже или нажимай на них</div>
-              <pre><code>const Playground = () =&gt; {
-  const [, updateArgs] = useArgs();
-  return (
-    &lt;div className=&quot;tb-360&quot;&gt;
-      &lt;Tabs
-        items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]}
-        value={0}
-        onChange={(value) =&gt; updateArgs({ value })}
-      /&gt;
-    &lt;/div&gt;
-  );
-};</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;div className=&quot;tb-360&quot;&gt;
+  &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={0} /&gt;
+&lt;/div&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -3059,12 +3038,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Сетка для сверки с Figma: ширина 328, как у мастера</div>
+              <div class="hint">Сетка для сверки с Figma: ширина 328, как у мастера. Табы переключаются</div>
               <pre><code>const AllItems = () =&gt; (
   &lt;div className=&quot;tb-col&quot;&gt;
     {sets.map((items) =&gt; (
       &lt;div key={items.length} className=&quot;tb-328&quot;&gt;
-        &lt;Tabs items={items} value={0} /&gt;
+        &lt;LiveTabs items={items} value={0} /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -3078,15 +3057,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">Как в продукте: «Детальная статистика» и период</div>
-              <pre><code>const InProduct = function Render() {
-  const [{ a = 0, b = 1 }, updateArgs] = useArgs&lt;{ a?: number; b?: number }&gt;();
-  return (
-    &lt;div className=&quot;tb-col tb-360&quot;&gt;
-      &lt;Tabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={a} onChange={(v) =&gt; updateArgs({ a: v })} /&gt;
-      &lt;Tabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={b} onChange={(v) =&gt; updateArgs({ b: v })} /&gt;
-    &lt;/div&gt;
-  );
-};</code></pre>
+              <pre><code>const InProduct = () =&gt; (
+  &lt;div className=&quot;tb-col tb-360&quot;&gt;
+    &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;ДЗ от учителя&#39;]} value={0} /&gt;
+    &lt;LiveTabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={1} /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -3098,7 +3074,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               <div class="hint">Длинное название — многоточие. Так делать не стоит: сократи название</div>
               <pre><code>const LongLabel = () =&gt; (
   &lt;div className=&quot;tb-360&quot;&gt;
-    &lt;Tabs items={[&#39;Предметы&#39;, &#39;Домашние задания от учителя&#39;, &#39;Курсы&#39;]} value={1} /&gt;
+    &lt;LiveTabs items={[&#39;Предметы&#39;, &#39;Домашние задания от учителя&#39;, &#39;Курсы&#39;]} value={1} /&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -3110,7 +3086,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               </div>
               
               <div class="hint">В широком контейнере — не шире 600</div>
-              <pre><code>const MaxWidth = () =&gt; &lt;Tabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={0} /&gt;;</code></pre>
+              <pre><code>const MaxWidth = () =&gt; &lt;LiveTabs items={[&#39;Неделя&#39;, &#39;Месяц&#39;, &#39;Год&#39;]} value={0} /&gt;;</code></pre>
               
             </div>
         </div>
