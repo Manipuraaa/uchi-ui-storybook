@@ -116,7 +116,7 @@
         {
           "id": "components-input-field--playground",
           "name": "Песочница",
-          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon={<Icon name=\"ic_search\" />}\n  />\n</div>;",
+          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon=\"ic_search\"\n  />\n</div>;",
           "description": "Живое поле: нажми и введи текст"
         },
         {
@@ -234,6 +234,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 378
+    "durationMs": 456
   }
 }
