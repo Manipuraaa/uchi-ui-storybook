@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -928,14 +928,15 @@ import { Icon } from '../../icons';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Нажми на чип — он выберется</div>
+              <div class="hint">Меняй свойства в панели ниже или нажми на чип — он выберется</div>
               <pre><code>const Playground = (args) =&gt; {
-  const [on, setOn] = useState(args.state === &#39;selected&#39;);
-  return &lt;Chip
-    label=&quot;Чип&quot;
-    state={on ? &#39;selected&#39; : &#39;default&#39;}
-    onClick={() =&gt; setOn(!on)}
-  /&gt;;
+  const [, updateArgs] = useArgs();
+  return (
+    &lt;Chip
+      state=&quot;default&quot; label=&quot;Чип&quot;
+      onClick={() =&gt; updateArgs({ state: args.state === &#39;selected&#39; ? &#39;default&#39; : &#39;selected&#39; })}
+    /&gt;
+  );
 };</code></pre>
               
             </div>
@@ -2270,14 +2271,15 @@ import { Icon } from '../../icons';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Нажми на чип — он выберется</div>
+              <div class="hint">Меняй свойства в панели ниже или нажми на чип — он выберется</div>
               <pre><code>const Playground = (args) =&gt; {
-  const [on, setOn] = useState(args.state === &#39;selected&#39;);
-  return &lt;Chip
-    label=&quot;Чип&quot;
-    state={on ? &#39;selected&#39; : &#39;default&#39;}
-    onClick={() =&gt; setOn(!on)}
-  /&gt;;
+  const [, updateArgs] = useArgs();
+  return (
+    &lt;Chip
+      state=&quot;default&quot; label=&quot;Чип&quot;
+      onClick={() =&gt; updateArgs({ state: args.state === &#39;selected&#39; ? &#39;default&#39; : &#39;selected&#39; })}
+    /&gt;
+  );
 };</code></pre>
               
             </div>

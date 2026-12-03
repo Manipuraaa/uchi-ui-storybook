@@ -54,8 +54,8 @@
         {
           "id": "components-chip--playground",
           "name": "Песочница",
-          "snippet": "const Playground = (args) => {\n  const [on, setOn] = useState(args.state === 'selected');\n  return <Chip\n    label=\"Чип\"\n    state={on ? 'selected' : 'default'}\n    onClick={() => setOn(!on)}\n  />;\n};",
-          "description": "Нажми на чип — он выберется"
+          "snippet": "const Playground = (args) => {\n  const [, updateArgs] = useArgs();\n  return (\n    <Chip\n      state=\"default\" label=\"Чип\"\n      onClick={() => updateArgs({ state: args.state === 'selected' ? 'default' : 'selected' })}\n    />\n  );\n};",
+          "description": "Меняй свойства в панели ниже или нажми на чип — он выберется"
         },
         {
           "id": "components-chip--all-states",
@@ -234,6 +234,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 134
+    "durationMs": 378
   }
 }
