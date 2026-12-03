@@ -974,19 +974,62 @@ import { Icon } from '../../icons';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Фильтры</span>
+                <span class="ex-name">Как в продукте</span>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Ряд фильтров: выбран один</div>
-              <pre><code>const Filters = () =&gt; {
-  const [sel, setSel] = useState(&#39;Все&#39;);
+              <div class="hint">Сценарии из продукта — как во фрейме «Чипы» на странице «🟢 Chips» в Figma. Чипы можно нажимать</div>
+              <pre><code>const InProduct = () =&gt; {
+  const [period, setPeriod] = useState(&#39;Год&#39;);
+  const [subjects, setSubjects] = useState&lt;string[]&gt;([&#39;Язык и чтение&#39;, &#39;Навыки XXI века&#39;]);
+  const toggle = (x: string) =&gt; setSubjects((l) =&gt; (l.includes(x) ? l.filter((y) =&gt; y !== x) : [...l, x]));
   return (
-    &lt;div className=&quot;ch-row&quot;&gt;
-      &lt;Chip label=&quot;3 «Б» класс&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-      {filters.map((f) =&gt; (
-        &lt;Chip key={f} label={f} state={sel === f ? &#39;selected&#39; : &#39;default&#39;} onClick={() =&gt; setSel(f)} /&gt;
-      ))}
+    &lt;div className=&quot;ch-cases&quot;&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Единичный выбор&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          {[&#39;Месяц&#39;, &#39;Полгода&#39;, &#39;Год&#39;].map((p) =&gt; (
+            &lt;Chip
+              key={p}
+              label={p}
+              state={period === p ? &#39;selected&#39; : &#39;default&#39;}
+              badge={p === &#39;Год&#39; ? 1 : undefined}
+              onClick={() =&gt; setPeriod(p)}
+            /&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Мультивыбор&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          {[&#39;Математика и логика&#39;, &#39;Язык и чтение&#39;, &#39;Мир вокруг&#39;, &#39;Навыки XXI века&#39;].map((x) =&gt; (
+            &lt;Chip key={x} label={x} state={subjects.includes(x) ? &#39;selected&#39; : &#39;default&#39;} onClick={() =&gt; toggle(x)} /&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Выбор даты&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Более сложная фильтрация&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip label=&quot;Кабинет&quot; /&gt;
+          &lt;Chip label=&quot;Парта&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;С иконками&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
+          &lt;Chip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -2273,19 +2316,62 @@ import { Icon } from '../../icons';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Фильтры</span>
+                <span class="ex-name">Как в продукте</span>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Ряд фильтров: выбран один</div>
-              <pre><code>const Filters = () =&gt; {
-  const [sel, setSel] = useState(&#39;Все&#39;);
+              <div class="hint">Сценарии из продукта — как во фрейме «Чипы» на странице «🟢 Chips» в Figma. Чипы можно нажимать</div>
+              <pre><code>const InProduct = () =&gt; {
+  const [period, setPeriod] = useState(&#39;Год&#39;);
+  const [subjects, setSubjects] = useState&lt;string[]&gt;([&#39;Язык и чтение&#39;, &#39;Навыки XXI века&#39;]);
+  const toggle = (x: string) =&gt; setSubjects((l) =&gt; (l.includes(x) ? l.filter((y) =&gt; y !== x) : [...l, x]));
   return (
-    &lt;div className=&quot;ch-row&quot;&gt;
-      &lt;Chip label=&quot;3 «Б» класс&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
-      {filters.map((f) =&gt; (
-        &lt;Chip key={f} label={f} state={sel === f ? &#39;selected&#39; : &#39;default&#39;} onClick={() =&gt; setSel(f)} /&gt;
-      ))}
+    &lt;div className=&quot;ch-cases&quot;&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Единичный выбор&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          {[&#39;Месяц&#39;, &#39;Полгода&#39;, &#39;Год&#39;].map((p) =&gt; (
+            &lt;Chip
+              key={p}
+              label={p}
+              state={period === p ? &#39;selected&#39; : &#39;default&#39;}
+              badge={p === &#39;Год&#39; ? 1 : undefined}
+              onClick={() =&gt; setPeriod(p)}
+            /&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Мультивыбор&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          {[&#39;Математика и логика&#39;, &#39;Язык и чтение&#39;, &#39;Мир вокруг&#39;, &#39;Навыки XXI века&#39;].map((x) =&gt; (
+            &lt;Chip key={x} label={x} state={subjects.includes(x) ? &#39;selected&#39; : &#39;default&#39;} onClick={() =&gt; toggle(x)} /&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Выбор даты&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;с 14.09.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;по 14.10.2022&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;Более сложная фильтрация&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;МАОУ СОШ № 5 Тюмени&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip state=&quot;selected&quot; label=&quot;2 «Б»&quot; iconRight={&lt;Icon name=&quot;ic_expand_down&quot; /&gt;} /&gt;
+          &lt;Chip label=&quot;Кабинет&quot; /&gt;
+          &lt;Chip label=&quot;Парта&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3 className=&quot;text-body-bold&quot;&gt;С иконками&lt;/h3&gt;
+        &lt;div className=&quot;ch-row&quot;&gt;
+          &lt;Chip label=&quot;Статистика&quot; iconLeft={&lt;Icon name=&quot;ic_chart&quot; /&gt;} /&gt;
+          &lt;Chip label=&quot;Ученики&quot; iconLeft={&lt;Icon name=&quot;ic_dino_grisha&quot; /&gt;} /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
     &lt;/div&gt;
   );
 };</code></pre>

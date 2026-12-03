@@ -64,10 +64,10 @@
           "description": "Сетка для сверки с Figma"
         },
         {
-          "id": "components-chip--filters",
-          "name": "Фильтры",
-          "snippet": "const Filters = () => {\n  const [sel, setSel] = useState('Все');\n  return (\n    <div className=\"ch-row\">\n      <Chip label=\"3 «Б» класс\" iconRight={<Icon name=\"ic_expand_down\" />} />\n      {filters.map((f) => (\n        <Chip key={f} label={f} state={sel === f ? 'selected' : 'default'} onClick={() => setSel(f)} />\n      ))}\n    </div>\n  );\n};",
-          "description": "Ряд фильтров: выбран один"
+          "id": "components-chip--in-product",
+          "name": "Как в продукте",
+          "snippet": "const InProduct = () => {\n  const [period, setPeriod] = useState('Год');\n  const [subjects, setSubjects] = useState<string[]>(['Язык и чтение', 'Навыки XXI века']);\n  const toggle = (x: string) => setSubjects((l) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]));\n  return (\n    <div className=\"ch-cases\">\n      <section>\n        <h3 className=\"text-body-bold\">Единичный выбор</h3>\n        <div className=\"ch-row\">\n          {['Месяц', 'Полгода', 'Год'].map((p) => (\n            <Chip\n              key={p}\n              label={p}\n              state={period === p ? 'selected' : 'default'}\n              badge={p === 'Год' ? 1 : undefined}\n              onClick={() => setPeriod(p)}\n            />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Мультивыбор</h3>\n        <div className=\"ch-row\">\n          {['Математика и логика', 'Язык и чтение', 'Мир вокруг', 'Навыки XXI века'].map((x) => (\n            <Chip key={x} label={x} state={subjects.includes(x) ? 'selected' : 'default'} onClick={() => toggle(x)} />\n          ))}\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Выбор даты</h3>\n        <div className=\"ch-row\">\n          <Chip state=\"selected\" label=\"с 14.09.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip state=\"selected\" label=\"по 14.10.2022\" iconRight={<Icon name=\"ic_expand_down\" />} />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">Более сложная фильтрация</h3>\n        <div className=\"ch-row\">\n          <Chip state=\"selected\" label=\"МАОУ СОШ № 5 Тюмени\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip state=\"selected\" label=\"2 «Б»\" iconRight={<Icon name=\"ic_expand_down\" />} />\n          <Chip label=\"Кабинет\" />\n          <Chip label=\"Парта\" />\n        </div>\n      </section>\n      <section>\n        <h3 className=\"text-body-bold\">С иконками</h3>\n        <div className=\"ch-row\">\n          <Chip label=\"Статистика\" iconLeft={<Icon name=\"ic_chart\" />} />\n          <Chip label=\"Ученики\" iconLeft={<Icon name=\"ic_dino_grisha\" />} />\n        </div>\n      </section>\n    </div>\n  );\n};",
+          "description": "Сценарии из продукта — как во фрейме «Чипы» на странице «🟢 Chips» в Figma. Чипы можно нажимать"
         },
         {
           "id": "components-chip--long-label",
@@ -234,6 +234,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 121
+    "durationMs": 134
   }
 }
