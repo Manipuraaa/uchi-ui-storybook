@@ -121,8 +121,8 @@
         {
           "id": "components-snackbar--max-width",
           "name": "Максимальная ширина",
-          "snippet": "const MaxWidth = () => (\n  <div className=\"sb-col\">\n    <Snackbar label=\"На планшете и в вебе снекбар не шире 600\" />\n  </div>\n);",
-          "description": "На широком экране не шире 600"
+          "snippet": "const MaxWidth = () => (\n  <div className=\"sb-col\">\n    <Snackbar label=\"Растягивается на ширину контейнера, но не шире 600\" />\n  </div>\n);",
+          "description": "Растягивается на ширину контейнера, но не шире 600"
         }
       ],
       "import": "import { Snackbar } from './Snackbar';"
@@ -197,6 +197,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 84
+    "durationMs": 130
   }
 }
