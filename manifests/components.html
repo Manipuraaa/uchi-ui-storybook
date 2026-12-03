@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">5/5 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">5/5 infos</a><span class="filter-pill ok" aria-disabled="true">15 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/6 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">6/6 infos</a><span class="filter-pill ok" aria-disabled="true">16 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -714,7 +714,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Button } from './Button';
-import { IconCircle } from '../../icons';</code></pre>
+import { Icon } from '../../icons';</code></pre>
               </div>
           
           
@@ -741,10 +741,10 @@ import { IconCircle } from '../../icons';</code></pre>
   &lt;div className=&quot;bs-col&quot;&gt;
     {sizes.map((size) =&gt; (
       &lt;div className=&quot;bs-row&quot; key={size}&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;IconCircle /&gt;} iconRight={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} icon={&lt;IconCircle /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} icon={&lt;Icon name=&quot;Actions/edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -784,7 +784,7 @@ import { IconCircle } from '../../icons';</code></pre>
                 &lt;Button size={size} variant={variant} state={state} label=&quot;Кнопка&quot; /&gt;
               &lt;/td&gt;,
               &lt;td key={size + &#39;i&#39;}&gt;
-                &lt;Button size={size} variant={variant} state={state} icon={&lt;IconCircle /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;Other/circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
               &lt;/td&gt;,
             ])}
           &lt;/tr&gt;
@@ -1042,7 +1042,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { IconCircle } from '../../icons';
+                <pre><code>import { Icon } from '../../icons';
 import { InputField } from './InputField';</code></pre>
               </div>
           
@@ -1063,7 +1063,7 @@ import { InputField } from './InputField';</code></pre>
     placeholder=&quot;+7 (000) 000-00-00&quot;
     error={false}
     disabled={false}
-    icon={&lt;IconCircle /&gt;}
+    icon={&lt;Icon name=&quot;Actions/search&quot; /&gt;}
   /&gt;
 &lt;/div&gt;;</code></pre>
               
@@ -1094,6 +1094,163 @@ import { InputField } from './InputField';</code></pre>
   </div>
 </article>
 <article
+  id="foundations-icons"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Иконки">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Иконки</h2>
+      <div class="badges">
+        <label for="c-3-foundations-icons-err" class="badge err as-toggle">API error</label>
+        <label for="c-3-foundations-icons-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-foundations-icons-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Icons.stories.tsx">foundations-icons · ./src/foundations/Icons.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-3-foundations-icons-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-3-foundations-icons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-foundations-icons-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Icons.stories.tsx: (62:0)
+&gt; 62 | const meta: Meta = {
+     | ^
+
+./src/foundations/Icons.stories.tsx:
+import { useMemo, useState } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Icon, iconPaths, figmaNames, type IconName } from &#39;../icons&#39;;
+import &#39;./foundations.css&#39;;
+
+const ALL = Object.keys(iconPaths) as IconName[];
+
+function Gallery() {
+  const [q, setQ] = useState(&#39;&#39;);
+  const [copied, setCopied] = useState&lt;string | null&gt;(null);
+  const groups = useMemo(() =&gt; {
+    const s = q.trim().toLowerCase();
+    const map = new Map&lt;string, IconName[]&gt;();
+    for (const n of ALL) {
+      if (s &amp;&amp; !n.toLowerCase().includes(s)) continue;
+      const g = n.includes(&#39;/&#39;) ? n.split(&#39;/&#39;)[0] : &#39;Без группы&#39;;
+      map.set(g, [...(map.get(g) ?? []), n]);
+    }
+    return map;
+  }, [q]);
+
+  const copy = (n: IconName) =&gt; {
+    try {
+      navigator.clipboard?.writeText(n);
+    } catch {
+      /* буфер обмена недоступен */
+    }
+    setCopied(n);
+    setTimeout(() =&gt; setCopied((c) =&gt; (c === n ? null : c)), 1200);
+  };
+
+  return (
+    &lt;div className=&quot;fd&quot;&gt;
+      &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
+        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как у компонента в Figma.
+        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;Navigation/close&quot; /&gt;&#39;}&lt;/code&gt;
+      &lt;/p&gt;
+      &lt;input
+        className=&quot;fd-search text-body-regular&quot;
+        placeholder=&quot;Поиск по имени&quot;
+        value={q}
+        onChange={(e) =&gt; setQ(e.target.value)}
+      /&gt;
+      {groups.size === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
+      {[...groups].map(([g, list]) =&gt; (
+        &lt;section key={g}&gt;
+          &lt;h2 className=&quot;text-h3-bold&quot;&gt;{g}&lt;/h2&gt;
+          &lt;div className=&quot;fd-icons&quot;&gt;
+            {list.map((n) =&gt; (
+              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={figmaNames[n] ? `В Figma: «${figmaNames[n]}»` : n}&gt;
+                &lt;Icon name={n} /&gt;
+                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n.split(&#39;/&#39;).pop()}&lt;/span&gt;
+              &lt;/button&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Иконки&#39;,
+  id: &#39;foundations-icons&#39;,
+  parameters: { layout: &#39;padded&#39;, controls: { disable: true } },
+};
+export default meta;
+
+export const Vse: StoryObj = { name: &#39;Все иконки&#39;, render: () =&gt; &lt;Gallery /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Icon } from '../icons';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все иконки</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Vse = () =&gt; &lt;Gallery /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="foundations"
   class="card 
   has-error
@@ -1108,9 +1265,9 @@ import { InputField } from './InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Основа</h2>
       <div class="badges">
-        <label for="c-3-foundations-err" class="badge err as-toggle">API error</label>
-        <label for="c-3-foundations-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-3-foundations-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-4-foundations-err" class="badge err as-toggle">API error</label>
+        <label for="c-4-foundations-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-4-foundations-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1122,9 +1279,9 @@ import { InputField } from './InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-3-foundations-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-3-foundations-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-foundations-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-4-foundations-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1310,9 +1467,9 @@ export const Typography: StoryObj = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-4-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-4-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-4-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-5-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-5-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-5-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1324,9 +1481,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-4-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-4-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-5-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1552,7 +1709,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Button } from './Button';
-import { IconCircle } from '../../icons';</code></pre>
+import { Icon } from '../../icons';</code></pre>
               </div>
           
           
@@ -1579,10 +1736,10 @@ import { IconCircle } from '../../icons';</code></pre>
   &lt;div className=&quot;bs-col&quot;&gt;
     {sizes.map((size) =&gt; (
       &lt;div className=&quot;bs-row&quot; key={size}&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;IconCircle /&gt;} iconRight={&lt;IconCircle /&gt;} /&gt;
-        &lt;Button size={size} icon={&lt;IconCircle /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} icon={&lt;Icon name=&quot;Actions/edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -1622,7 +1779,7 @@ import { IconCircle } from '../../icons';</code></pre>
                 &lt;Button size={size} variant={variant} state={state} label=&quot;Кнопка&quot; /&gt;
               &lt;/td&gt;,
               &lt;td key={size + &#39;i&#39;}&gt;
-                &lt;Button size={size} variant={variant} state={state} icon={&lt;IconCircle /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;Other/circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
               &lt;/td&gt;,
             ])}
           &lt;/tr&gt;
@@ -1880,7 +2037,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { IconCircle } from '../../icons';
+                <pre><code>import { Icon } from '../../icons';
 import { InputField } from './InputField';</code></pre>
               </div>
           
@@ -1901,7 +2058,7 @@ import { InputField } from './InputField';</code></pre>
     placeholder=&quot;+7 (000) 000-00-00&quot;
     error={false}
     disabled={false}
-    icon={&lt;IconCircle /&gt;}
+    icon={&lt;Icon name=&quot;Actions/search&quot; /&gt;}
   /&gt;
 &lt;/div&gt;;</code></pre>
               
@@ -1938,9 +2095,166 @@ import { InputField } from './InputField';</code></pre>
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">2</span>
+            <span class="group-count">3</span>
           </label>
           <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Иконки">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Иконки</h2>
+      <div class="badges">
+        <label for="c-error-0-foundations-icons-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-foundations-icons-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-foundations-icons-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Icons.stories.tsx">foundations-icons · ./src/foundations/Icons.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-foundations-icons-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-foundations-icons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-foundations-icons-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Icons.stories.tsx: (62:0)
+&gt; 62 | const meta: Meta = {
+     | ^
+
+./src/foundations/Icons.stories.tsx:
+import { useMemo, useState } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Icon, iconPaths, figmaNames, type IconName } from &#39;../icons&#39;;
+import &#39;./foundations.css&#39;;
+
+const ALL = Object.keys(iconPaths) as IconName[];
+
+function Gallery() {
+  const [q, setQ] = useState(&#39;&#39;);
+  const [copied, setCopied] = useState&lt;string | null&gt;(null);
+  const groups = useMemo(() =&gt; {
+    const s = q.trim().toLowerCase();
+    const map = new Map&lt;string, IconName[]&gt;();
+    for (const n of ALL) {
+      if (s &amp;&amp; !n.toLowerCase().includes(s)) continue;
+      const g = n.includes(&#39;/&#39;) ? n.split(&#39;/&#39;)[0] : &#39;Без группы&#39;;
+      map.set(g, [...(map.get(g) ?? []), n]);
+    }
+    return map;
+  }, [q]);
+
+  const copy = (n: IconName) =&gt; {
+    try {
+      navigator.clipboard?.writeText(n);
+    } catch {
+      /* буфер обмена недоступен */
+    }
+    setCopied(n);
+    setTimeout(() =&gt; setCopied((c) =&gt; (c === n ? null : c)), 1200);
+  };
+
+  return (
+    &lt;div className=&quot;fd&quot;&gt;
+      &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
+        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как у компонента в Figma.
+        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;Navigation/close&quot; /&gt;&#39;}&lt;/code&gt;
+      &lt;/p&gt;
+      &lt;input
+        className=&quot;fd-search text-body-regular&quot;
+        placeholder=&quot;Поиск по имени&quot;
+        value={q}
+        onChange={(e) =&gt; setQ(e.target.value)}
+      /&gt;
+      {groups.size === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
+      {[...groups].map(([g, list]) =&gt; (
+        &lt;section key={g}&gt;
+          &lt;h2 className=&quot;text-h3-bold&quot;&gt;{g}&lt;/h2&gt;
+          &lt;div className=&quot;fd-icons&quot;&gt;
+            {list.map((n) =&gt; (
+              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={figmaNames[n] ? `В Figma: «${figmaNames[n]}»` : n}&gt;
+                &lt;Icon name={n} /&gt;
+                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n.split(&#39;/&#39;).pop()}&lt;/span&gt;
+              &lt;/button&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Иконки&#39;,
+  id: &#39;foundations-icons&#39;,
+  parameters: { layout: &#39;padded&#39;, controls: { disable: true } },
+};
+export default meta;
+
+export const Vse: StoryObj = { name: &#39;Все иконки&#39;, render: () =&gt; &lt;Gallery /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Icon } from '../icons';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все иконки</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Vse = () =&gt; &lt;Gallery /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
 <article
   
   class="card 
@@ -1956,9 +2270,9 @@ import { InputField } from './InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Основа</h2>
       <div class="badges">
-        <label for="c-error-0-foundations-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-foundations-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-0-foundations-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-1-foundations-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-foundations-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-1-foundations-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1970,9 +2284,9 @@ import { InputField } from './InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-foundations-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-foundations-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-1-foundations-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-foundations-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2158,9 +2472,9 @@ export const Typography: StoryObj = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-error-1-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-1-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-2-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-2-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2172,9 +2486,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-2-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

@@ -20,12 +20,12 @@
         {
           "id": "components-button--with-icons",
           "name": "С иконками",
-          "snippet": "const WithIcons = () => (\n  <div className=\"bs-col\">\n    {sizes.map((size) => (\n      <div className=\"bs-row\" key={size}>\n        <Button size={size} label=\"Кнопка\" iconLeft={<IconCircle />} />\n        <Button size={size} label=\"Кнопка\" iconRight={<IconCircle />} />\n        <Button size={size} label=\"Кнопка\" iconLeft={<IconCircle />} iconRight={<IconCircle />} />\n        <Button size={size} icon={<IconCircle />} aria-label=\"Иконка\" />\n      </div>\n    ))}\n  </div>\n);"
+          "snippet": "const WithIcons = () => (\n  <div className=\"bs-col\">\n    {sizes.map((size) => (\n      <div className=\"bs-row\" key={size}>\n        <Button size={size} label=\"Кнопка\" iconLeft={<Icon name=\"Actions/plus\" />} />\n        <Button size={size} label=\"Кнопка\" iconRight={<Icon name=\"Navigation/arrow_right\" />} />\n        <Button size={size} label=\"Кнопка\" iconLeft={<Icon name=\"Actions/plus\" />} iconRight={<Icon name=\"Navigation/arrow_right\" />} />\n        <Button size={size} icon={<Icon name=\"Actions/edit\" />} aria-label=\"Изменить\" />\n      </div>\n    ))}\n  </div>\n);"
         },
         {
           "id": "components-button--all-variants",
           "name": "Все варианты",
-          "snippet": "const AllVariants = () => (\n  <table className=\"bs-grid\">\n    <thead>\n      <tr>\n        <th />\n        {sizes.map((s) => (\n          <th key={s} colSpan={2} className=\"text-caption-regular\">\n            {s}\n          </th>\n        ))}\n      </tr>\n    </thead>\n    <tbody>\n      {variants.map((variant) =>\n        states.map((state) => (\n          <tr key={variant + state} className={variant === 'on_color' ? 'bs-on-color-row' : undefined}>\n            <th className=\"text-caption-regular\">\n              {variant}\n              <br />\n              {state}\n            </th>\n            {sizes.map((size) => [\n              <td key={size + 'l'}>\n                <Button size={size} variant={variant} state={state} label=\"Кнопка\" />\n              </td>,\n              <td key={size + 'i'}>\n                <Button size={size} variant={variant} state={state} icon={<IconCircle />} aria-label=\"Иконка\" />\n              </td>,\n            ])}\n          </tr>\n        )),\n      )}\n    </tbody>\n  </table>\n);",
+          "snippet": "const AllVariants = () => (\n  <table className=\"bs-grid\">\n    <thead>\n      <tr>\n        <th />\n        {sizes.map((s) => (\n          <th key={s} colSpan={2} className=\"text-caption-regular\">\n            {s}\n          </th>\n        ))}\n      </tr>\n    </thead>\n    <tbody>\n      {variants.map((variant) =>\n        states.map((state) => (\n          <tr key={variant + state} className={variant === 'on_color' ? 'bs-on-color-row' : undefined}>\n            <th className=\"text-caption-regular\">\n              {variant}\n              <br />\n              {state}\n            </th>\n            {sizes.map((size) => [\n              <td key={size + 'l'}>\n                <Button size={size} variant={variant} state={state} label=\"Кнопка\" />\n              </td>,\n              <td key={size + 'i'}>\n                <Button size={size} variant={variant} state={state} icon={<Icon name=\"Other/circle\" />} aria-label=\"Иконка\" />\n              </td>,\n            ])}\n          </tr>\n        )),\n      )}\n    </tbody>\n  </table>\n);",
           "description": "Как сетка набора в Figma: строки — вариант × состояние, столбцы — размер × «только иконка»"
         },
         {
@@ -39,7 +39,7 @@
           "snippet": "const LongLabel = () => (\n  <div className=\"bs-col\">\n    <Button label=\"Очень длинный текст кнопки, который не помещается в максимальную ширину шестьсот пикселей и обрезается многоточием\" />\n    <div style={{ width: 320 }}>\n      <Button size=\"m\" variant=\"primary\" label=\"Кнопка в узком контейнере — тоже многоточие\" style={{ maxWidth: '100%' }} />\n    </div>\n  </div>\n);"
         }
       ],
-      "import": "import { Button } from './Button';\nimport { IconCircle } from '../../icons';"
+      "import": "import { Button } from './Button';\nimport { Icon } from '../../icons';"
     },
     "components-dropdown": {
       "id": "components-dropdown",
@@ -79,7 +79,7 @@
         {
           "id": "components-input-field--playground",
           "name": "Песочница",
-          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon={<IconCircle />}\n  />\n</div>;",
+          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon={<Icon name=\"Actions/search\" />}\n  />\n</div>;",
           "description": "Живое поле: нажми и введи текст"
         },
         {
@@ -94,7 +94,7 @@
           "snippet": "const AllOnColor = () => <Grid variant=\"on_color\" />;"
         }
       ],
-      "import": "import { IconCircle } from '../../icons';\nimport { InputField } from './InputField';"
+      "import": "import { Icon } from '../../icons';\nimport { InputField } from './InputField';"
     },
     "foundations-colors": {
       "id": "foundations-colors",
@@ -117,6 +117,24 @@
           "snippet": "const Komponenty = () => (\n  <>\n    <p className=\"fd-lead text-body-regular\">Цвет каждой части компонента. Ссылаются на colors; исключения на палитре — только для цветов, одинаковых в обеих темах.</p>\n    <ColorTable collection=\"components\" />\n  </>\n);"
         }
       ]
+    },
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "path": "./src/foundations/Icons.stories.tsx",
+      "name": "Иконки",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/foundations/Icons.stories.tsx: (62:0)\n> 62 | const meta: Meta = {\n     | ^\n\n./src/foundations/Icons.stories.tsx:\nimport { useMemo, useState } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Icon, iconPaths, figmaNames, type IconName } from '../icons';\nimport './foundations.css';\n\nconst ALL = Object.keys(iconPaths) as IconName[];\n\nfunction Gallery() {\n  const [q, setQ] = useState('');\n  const [copied, setCopied] = useState<string | null>(null);\n  const groups = useMemo(() => {\n    const s = q.trim().toLowerCase();\n    const map = new Map<string, IconName[]>();\n    for (const n of ALL) {\n      if (s && !n.toLowerCase().includes(s)) continue;\n      const g = n.includes('/') ? n.split('/')[0] : 'Без группы';\n      map.set(g, [...(map.get(g) ?? []), n]);\n    }\n    return map;\n  }, [q]);\n\n  const copy = (n: IconName) => {\n    try {\n      navigator.clipboard?.writeText(n);\n    } catch {\n      /* буфер обмена недоступен */\n    }\n    setCopied(n);\n    setTimeout(() => setCopied((c) => (c === n ? null : c)), 1200);\n  };\n\n  return (\n    <div className=\"fd\">\n      <p className=\"fd-lead text-body-regular\">\n        {ALL.length} иконок кита, 24×24, цвет — <code>currentColor</code>. Имя — как у компонента в Figma.\n        Нажми на иконку, чтобы скопировать имя. В коде: <code>{'<Icon name=\"Navigation/close\" />'}</code>\n      </p>\n      <input\n        className=\"fd-search text-body-regular\"\n        placeholder=\"Поиск по имени\"\n        value={q}\n        onChange={(e) => setQ(e.target.value)}\n      />\n      {groups.size === 0 && <p className=\"fd-muted text-body-regular\">Ничего не нашлось</p>}\n      {[...groups].map(([g, list]) => (\n        <section key={g}>\n          <h2 className=\"text-h3-bold\">{g}</h2>\n          <div className=\"fd-icons\">\n            {list.map((n) => (\n              <button key={n} type=\"button\" className=\"fd-icon\" onClick={() => copy(n)} title={figmaNames[n] ? `В Figma: «${figmaNames[n]}»` : n}>\n                <Icon name={n} />\n                <span className=\"text-caption-regular\">{copied === n ? 'скопировано' : n.split('/').pop()}</span>\n              </button>\n            ))}\n          </div>\n        </section>\n      ))}\n    </div>\n  );\n}\n\nconst meta: Meta = {\n  title: 'Основа/Иконки',\n  id: 'foundations-icons',\n  parameters: { layout: 'padded', controls: { disable: true } },\n};\nexport default meta;\n\nexport const Vse: StoryObj = { name: 'Все иконки', render: () => <Gallery /> };\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-icons--vse",
+          "name": "Все иконки",
+          "snippet": "const Vse = () => <Gallery />;"
+        }
+      ],
+      "import": "import { Icon } from '../icons';"
     },
     "foundations": {
       "id": "foundations",
@@ -148,6 +166,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 119
+    "durationMs": 94
   }
 }
