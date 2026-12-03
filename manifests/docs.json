@@ -1,0 +1,13 @@
+{
+  "v": 0,
+  "docs": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "path": "./src/Introduction.mdx",
+      "title": "Введение",
+      "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Введение\" id=\"introduction\" />\n\n# Uchi UI\n\nДизайн-система Учи.ру: токены, компоненты и правила. Источник — Figma-кит **UI-Kit Uchi.ru Mobile App** (core) и репозиторий `uchi-design-system`.\n\n## Как устроены токены\n\n<table>\n  <thead><tr><th>Слой</th><th>На какой вопрос отвечает</th><th>Пример</th></tr></thead>\n  <tbody>\n    <tr><td><code>palette</code></td><td>Какие краски вообще есть</td><td><code>violet.majorelle_blue</code></td></tr>\n    <tr><td><code>product</code></td><td>Чем отличаются продукты</td><td><code>brand</code> у 0–4 розовый, у 8–11 оранжевый</td></tr>\n    <tr><td><code>colors</code></td><td>Зачем этот цвет и как он выглядит в светлой и тёмной теме</td><td><code>background_accent</code>, <code>content_primary</code></td></tr>\n    <tr><td><code>components</code></td><td>Какой цвет у какой части компонента</td><td><code>button_primary_background → background_accent</code></td></tr>\n  </tbody>\n</table>\n\n## Переключатели сверху\n\n- **Тёмная тема** — свитчер; перекрашивает сразу сайт, компоненты и документацию и запоминается (`data-theme`)\n- **Продукт** — 0–4 / 8–11 / учитель (`data-product`)\n- **Платформа** — мобилка / десктоп (`data-platform`)\n\nТак же переключаются режимы на фрейме в Figma.\n\n## Подключить в проект\n\n```html\n<link rel=\"stylesheet\" href=\"dist/tokens.css\">\n<html data-theme=\"light\" data-product=\"0-4\" data-platform=\"mobile-default\">\n```\n\nВсе токены — CSS-переменные: `var(--background-accent)`, `var(--spacing-l)`. Текстовые стили — классы `.text-h1-bold`, `.text-body-regular`.\n",
+      "summary": "# Uchi UI Дизайн-система Учи.ру: токены, компоненты и правила. Источник — Figma-кит **UI-K..."
+    }
+  }
+}

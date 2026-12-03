@@ -1,0 +1,23 @@
+/* Factor A — шрифт Учи.ру. Лицензия компании разрешает использование, в том числе публичное.
+   Подключите этот файл вместе с dist/tokens.css. Пути — относительно этого файла. */
+@font-face {
+  font-family: "Factor A";
+  src: url("./FactorA-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Factor A";
+  src: url("./FactorA-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Factor A";
+  src: url("./FactorA-Extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

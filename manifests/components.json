@@ -1,0 +1,153 @@
+{
+  "v": 0,
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-button--playground",
+          "name": "Песочница",
+          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg' : undefined}>\n  <Button size=\"l\" variant=\"brand\" state=\"default\" label=\"Кнопка\" />\n</div>;",
+          "description": "Все свойства в панели снизу"
+        },
+        {
+          "id": "components-button--with-icons",
+          "name": "С иконками",
+          "snippet": "const WithIcons = () => (\n  <div className=\"bs-col\">\n    {sizes.map((size) => (\n      <div className=\"bs-row\" key={size}>\n        <Button size={size} label=\"Кнопка\" iconLeft={<IconCircle />} />\n        <Button size={size} label=\"Кнопка\" iconRight={<IconCircle />} />\n        <Button size={size} label=\"Кнопка\" iconLeft={<IconCircle />} iconRight={<IconCircle />} />\n        <Button size={size} icon={<IconCircle />} aria-label=\"Иконка\" />\n      </div>\n    ))}\n  </div>\n);"
+        },
+        {
+          "id": "components-button--all-variants",
+          "name": "Все варианты",
+          "snippet": "const AllVariants = () => (\n  <table className=\"bs-grid\">\n    <thead>\n      <tr>\n        <th />\n        {sizes.map((s) => (\n          <th key={s} colSpan={2} className=\"text-caption-regular\">\n            {s}\n          </th>\n        ))}\n      </tr>\n    </thead>\n    <tbody>\n      {variants.map((variant) =>\n        states.map((state) => (\n          <tr key={variant + state} className={variant === 'on_color' ? 'bs-on-color-row' : undefined}>\n            <th className=\"text-caption-regular\">\n              {variant}\n              <br />\n              {state}\n            </th>\n            {sizes.map((size) => [\n              <td key={size + 'l'}>\n                <Button size={size} variant={variant} state={state} label=\"Кнопка\" />\n              </td>,\n              <td key={size + 'i'}>\n                <Button size={size} variant={variant} state={state} icon={<IconCircle />} aria-label=\"Иконка\" />\n              </td>,\n            ])}\n          </tr>\n        )),\n      )}\n    </tbody>\n  </table>\n);",
+          "description": "Как сетка набора в Figma: строки — вариант × состояние, столбцы — размер × «только иконка»"
+        },
+        {
+          "id": "components-button--on-color",
+          "name": "on_color на подложке",
+          "snippet": "const OnColor = () => (\n  <div className=\"bs-col\">\n    <div className=\"bs-row bs-on-color-bg\">\n      {states.map((state) => (\n        <Button key={state} variant=\"on_color\" state={state} label=\"Кнопка\" />\n      ))}\n    </div>\n    <div className=\"bs-row bs-on-color-bg bs-on-color-bg--dark\">\n      {states.map((state) => (\n        <Button key={state} variant=\"on_color\" size=\"m\" state={state} label=\"Кнопка\" />\n      ))}\n    </div>\n  </div>\n);"
+        },
+        {
+          "id": "components-button--long-label",
+          "name": "Длинный текст",
+          "snippet": "const LongLabel = () => (\n  <div className=\"bs-col\">\n    <Button label=\"Очень длинный текст кнопки, который не помещается в максимальную ширину шестьсот пикселей и обрезается многоточием\" />\n    <div style={{ width: 320 }}>\n      <Button size=\"m\" variant=\"primary\" label=\"Кнопка в узком контейнере — тоже многоточие\" style={{ maxWidth: '100%' }} />\n    </div>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button } from './Button';\nimport { IconCircle } from '../../icons';"
+    },
+    "components-dropdown": {
+      "id": "components-dropdown",
+      "path": "./src/components/Dropdown/Dropdown.stories.tsx",
+      "name": "Dropdown",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-dropdown--playground",
+          "name": "Песочница",
+          "snippet": "const Playground = () => <div className=\"if-wide\">\n  <Dropdown\n    label=\"Класс\"\n    caption=\"Подсказка\"\n    options={[\n      { value: '1', label: '1 класс' },\n      { value: '2', label: '2 класс' },\n      { value: '3', label: '3 класс' },\n      { value: '4', label: '4 класс' },\n    ]}\n    error={false}\n    disabled={false}\n  />\n</div>;",
+          "description": "Живой дропдаун: нажми и выбери"
+        },
+        {
+          "id": "components-dropdown--all-states",
+          "name": "Все состояния",
+          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown key={state} state={state} label=\"Подпись\" caption=\"Подсказка\" options={[{ value: 't', label: 'Текст' }]} />\n    ))}\n  </div>\n);",
+          "description": "Как набор в Figma"
+        }
+      ],
+      "import": "import { Dropdown } from './Dropdown';"
+    },
+    "components-input-field": {
+      "id": "components-input-field",
+      "path": "./src/components/InputField/InputField.stories.tsx",
+      "name": "InputField",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-input-field--playground",
+          "name": "Песочница",
+          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon={<IconCircle />}\n  />\n</div>;",
+          "description": "Живое поле: нажми и введи текст"
+        },
+        {
+          "id": "components-input-field--all-primary",
+          "name": "Все варианты: primary",
+          "snippet": "const AllPrimary = () => <Grid variant=\"primary\" />;",
+          "description": "Как сетка набора в Figma: строки — State, столбцы — Type"
+        },
+        {
+          "id": "components-input-field--all-on-color",
+          "name": "Все варианты: on_color",
+          "snippet": "const AllOnColor = () => <Grid variant=\"on_color\" />;"
+        }
+      ],
+      "import": "import { IconCircle } from '../../icons';\nimport { InputField } from './InputField';"
+    },
+    "foundations-colors": {
+      "id": "foundations-colors",
+      "path": "./src/foundations/Colors.stories.tsx",
+      "name": "Цвета",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/foundations/Colors.stories.tsx: (41:0)\n> 41 | const meta: Meta = { title: 'Основа/Цвета', id: 'foundations-colors', parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, interactions: { disable: true } } };\n     | ^\n\n./src/foundations/Colors.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { byCollection, groupBy, refLabel } from './tokens';\nimport './foundations.css';\n\nconst ColorTable = ({ collection }: { collection: 'colors' | 'components' }) => {\n  const groups = groupBy(byCollection(collection), collection === 'components' ? 1 : 1);\n  return (\n    <div className=\"fd\">\n      {[...groups].map(([group, list]) => (\n        <section key={group}>\n          <h2 className=\"text-h3-bold\">{group}</h2>\n          <table className=\"fd-table\">\n            <thead>\n              <tr><th></th><th>Токен</th><th>Светлая</th><th>Тёмная</th><th>Для чего</th></tr>\n            </thead>\n            <tbody>\n              {list.map((t) => (\n                <tr key={t.path}>\n                  <td><div className=\"fd-swatch\"><i style={{ background: `var(${t.cssVar})` }} /></div></td>\n                  <td>\n                    <div className=\"fd-name text-body-small-bold\">\n                      {t.path.split('.').pop()}\n                      {t.hiddenFromPublishing && <span className=\"fd-badge\">скрыт в Figma</span>}\n                      {t.status && t.status !== 'ready' && <span className=\"fd-badge\">{t.status}</span>}\n                    </div>\n                    <div className=\"fd-code\">var({t.cssVar})</div>\n                  </td>\n                  <td className=\"fd-code\">{refLabel(t.values.light)}</td>\n                  <td className=\"fd-code\">{refLabel(t.values.dark)}</td>\n                  <td className=\"fd-muted text-caption-regular\">{t.description}</td>\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        </section>\n      ))}\n    </div>\n  );\n};\n\nconst meta: Meta = { title: 'Основа/Цвета', id: 'foundations-colors', parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, interactions: { disable: true } } };\nexport default meta;\n\nexport const Smysl: StoryObj = {\n  name: 'colors — смысловые',\n  render: () => (\n    <>\n      <p className=\"fd-lead text-body-regular\">Цвета по смыслу. Дизайнеры красят макеты отсюда, компоненты ссылаются сюда. Переключите тему в панели сверху.</p>\n      <ColorTable collection=\"colors\" />\n    </>\n  ),\n};\n\nexport const Komponenty: StoryObj = {\n  name: 'components — компонентные',\n  render: () => (\n    <>\n      <p className=\"fd-lead text-body-regular\">Цвет каждой части компонента. Ссылаются на colors; исключения на палитре — только для цветов, одинаковых в обеих темах.</p>\n      <ColorTable collection=\"components\" />\n    </>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-colors--smysl",
+          "name": "colors — смысловые",
+          "snippet": "const Smysl = () => (\n  <>\n    <p className=\"fd-lead text-body-regular\">Цвета по смыслу. Дизайнеры красят макеты отсюда, компоненты ссылаются сюда. Переключите тему в панели сверху.</p>\n    <ColorTable collection=\"colors\" />\n  </>\n);"
+        },
+        {
+          "id": "foundations-colors--komponenty",
+          "name": "components — компонентные",
+          "snippet": "const Komponenty = () => (\n  <>\n    <p className=\"fd-lead text-body-regular\">Цвет каждой части компонента. Ссылаются на colors; исключения на палитре — только для цветов, одинаковых в обеих темах.</p>\n    <ColorTable collection=\"components\" />\n  </>\n);"
+        }
+      ]
+    },
+    "foundations": {
+      "id": "foundations",
+      "path": "./src/foundations/Layout.stories.tsx",
+      "name": "Основа",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/foundations/Layout.stories.tsx: (5:0)\n> 5 | const meta: Meta = { title: 'Основа', id: 'foundations', parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, interactions: { disable: true } } };\n    | ^\n\n./src/foundations/Layout.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { byCollection, textStyles } from './tokens';\nimport './foundations.css';\n\nconst meta: Meta = { title: 'Основа', id: 'foundations', parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, interactions: { disable: true } } };\nexport default meta;\n\nexport const Spacing: StoryObj = {\n  name: 'Отступы',\n  render: () => (\n    <div className=\"fd\">\n      <table className=\"fd-table\"><tbody>\n        {byCollection('spacing').map((t) => (\n          <tr key={t.path}>\n            <td style={{ width: 200 }}><div className=\"fd-name text-body-small-bold\">{t.path}</div><div className=\"fd-code\">var({t.cssVar})</div></td>\n            <td style={{ width: 80 }} className=\"fd-code\">{String(t.values.default)}</td>\n            <td><div className=\"fd-bar\" style={{ width: `var(${t.cssVar})` }} /></td>\n            <td className=\"fd-muted text-caption-regular\">{t.description}</td>\n          </tr>\n        ))}\n      </tbody></table>\n    </div>\n  ),\n};\n\nexport const Radius: StoryObj = {\n  name: 'Радиусы',\n  render: () => (\n    <div className=\"fd\">\n      <table className=\"fd-table\"><tbody>\n        {byCollection('radius').map((t) => (\n          <tr key={t.path}>\n            <td style={{ width: 96 }}><div className=\"fd-radius\" style={{ borderRadius: `var(${t.cssVar})` }} /></td>\n            <td style={{ width: 200 }}><div className=\"fd-name text-body-small-bold\">{t.path}</div><div className=\"fd-code\">var({t.cssVar})</div></td>\n            <td className=\"fd-muted text-caption-regular\">{t.description}</td>\n          </tr>\n        ))}\n      </tbody></table>\n    </div>\n  ),\n};\n\nexport const Typography: StoryObj = {\n  name: 'Типографика',\n  render: () => (\n    <div className=\"fd\">\n      <p className=\"fd-lead text-body-regular\">Текстовые стили кита. Размер и межстрочный интервал зависят от платформы — переключите её в панели сверху.</p>\n      <table className=\"fd-table\"><tbody>\n        {textStyles.map((s) => (\n          <tr key={s.name}>\n            <td style={{ width: 220 }}><div className=\"fd-name text-body-small-bold\">{s.name}</div><div className=\"fd-code\">.{s.className}</div></td>\n            <td><span className={s.className}>Съешь же ещё этих мягких французских булок</span></td>\n          </tr>\n        ))}\n      </tbody></table>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations--spacing",
+          "name": "Отступы",
+          "snippet": "const Spacing = () => (\n  <div className=\"fd\">\n    <table className=\"fd-table\"><tbody>\n      {byCollection('spacing').map((t) => (\n        <tr key={t.path}>\n          <td style={{ width: 200 }}><div className=\"fd-name text-body-small-bold\">{t.path}</div><div className=\"fd-code\">var({t.cssVar})</div></td>\n          <td style={{ width: 80 }} className=\"fd-code\">{String(t.values.default)}</td>\n          <td><div className=\"fd-bar\" style={{ width: `var(${t.cssVar})` }} /></td>\n          <td className=\"fd-muted text-caption-regular\">{t.description}</td>\n        </tr>\n      ))}\n    </tbody></table>\n  </div>\n);"
+        },
+        {
+          "id": "foundations--radius",
+          "name": "Радиусы",
+          "snippet": "const Radius = () => (\n  <div className=\"fd\">\n    <table className=\"fd-table\"><tbody>\n      {byCollection('radius').map((t) => (\n        <tr key={t.path}>\n          <td style={{ width: 96 }}><div className=\"fd-radius\" style={{ borderRadius: `var(${t.cssVar})` }} /></td>\n          <td style={{ width: 200 }}><div className=\"fd-name text-body-small-bold\">{t.path}</div><div className=\"fd-code\">var({t.cssVar})</div></td>\n          <td className=\"fd-muted text-caption-regular\">{t.description}</td>\n        </tr>\n      ))}\n    </tbody></table>\n  </div>\n);"
+        },
+        {
+          "id": "foundations--typography",
+          "name": "Типографика",
+          "snippet": "const Typography = () => (\n  <div className=\"fd\">\n    <p className=\"fd-lead text-body-regular\">Текстовые стили кита. Размер и межстрочный интервал зависят от платформы — переключите её в панели сверху.</p>\n    <table className=\"fd-table\"><tbody>\n      {textStyles.map((s) => (\n        <tr key={s.name}>\n          <td style={{ width: 220 }}><div className=\"fd-name text-body-small-bold\">{s.name}</div><div className=\"fd-code\">.{s.className}</div></td>\n          <td><span className={s.className}>Съешь же ещё этих мягких французских булок</span></td>\n        </tr>\n      ))}\n    </tbody></table>\n  </div>\n);"
+        }
+      ]
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 83
+  }
+}
