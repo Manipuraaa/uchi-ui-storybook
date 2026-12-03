@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -741,10 +741,10 @@ import { Icon } from '../../icons';</code></pre>
   &lt;div className=&quot;bs-col&quot;&gt;
     {sizes.map((size) =&gt; (
       &lt;div className=&quot;bs-row&quot; key={size}&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
-        &lt;Button size={size} icon={&lt;Icon name=&quot;Actions/edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;ic_plus&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;ic_arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;ic_plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;ic_arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} icon={&lt;Icon name=&quot;ic_edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -784,7 +784,7 @@ import { Icon } from '../../icons';</code></pre>
                 &lt;Button size={size} variant={variant} state={state} label=&quot;Кнопка&quot; /&gt;
               &lt;/td&gt;,
               &lt;td key={size + &#39;i&#39;}&gt;
-                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;Other/circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;ic_circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
               &lt;/td&gt;,
             ])}
           &lt;/tr&gt;
@@ -1063,7 +1063,7 @@ import { InputField } from './InputField';</code></pre>
     placeholder=&quot;+7 (000) 000-00-00&quot;
     error={false}
     disabled={false}
-    icon={&lt;Icon name=&quot;Actions/search&quot; /&gt;}
+    icon={&lt;Icon name=&quot;ic_search&quot; /&gt;}
   /&gt;
 &lt;/div&gt;;</code></pre>
               
@@ -1143,7 +1143,7 @@ src/foundations/Icons.stories.tsx: (62:0)
 ./src/foundations/Icons.stories.tsx:
 import { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
-import { Icon, iconPaths, figmaNames, type IconName } from &#39;../icons&#39;;
+import { Icon, iconPaths, iconGroups, type IconName } from &#39;../icons&#39;;
 import &#39;./foundations.css&#39;;
 
 const ALL = Object.keys(iconPaths) as IconName[];
@@ -1156,7 +1156,7 @@ function Gallery() {
     const map = new Map&lt;string, IconName[]&gt;();
     for (const n of ALL) {
       if (s &amp;&amp; !n.toLowerCase().includes(s)) continue;
-      const g = n.includes(&#39;/&#39;) ? n.split(&#39;/&#39;)[0] : &#39;Без группы&#39;;
+      const g = iconGroups[n];
       map.set(g, [...(map.get(g) ?? []), n]);
     }
     return map;
@@ -1175,8 +1175,8 @@ function Gallery() {
   return (
     &lt;div className=&quot;fd&quot;&gt;
       &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
-        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как у компонента в Figma.
-        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;Navigation/close&quot; /&gt;&#39;}&lt;/code&gt;
+        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как в приложениях iOS и Android; в Figma компонент называется «Группа/ic_имя».
+        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;ic_close&quot; /&gt;&#39;}&lt;/code&gt;
       &lt;/p&gt;
       &lt;input
         className=&quot;fd-search text-body-regular&quot;
@@ -1190,9 +1190,9 @@ function Gallery() {
           &lt;h2 className=&quot;text-h3-bold&quot;&gt;{g}&lt;/h2&gt;
           &lt;div className=&quot;fd-icons&quot;&gt;
             {list.map((n) =&gt; (
-              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={figmaNames[n] ? `В Figma: «${figmaNames[n]}»` : n}&gt;
+              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={`В Figma: ${iconGroups[n]}/${n}`}&gt;
                 &lt;Icon name={n} /&gt;
-                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n.split(&#39;/&#39;).pop()}&lt;/span&gt;
+                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n}&lt;/span&gt;
               &lt;/button&gt;
             ))}
           &lt;/div&gt;
@@ -1736,10 +1736,10 @@ import { Icon } from '../../icons';</code></pre>
   &lt;div className=&quot;bs-col&quot;&gt;
     {sizes.map((size) =&gt; (
       &lt;div className=&quot;bs-row&quot; key={size}&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
-        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;Actions/plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;Navigation/arrow_right&quot; /&gt;} /&gt;
-        &lt;Button size={size} icon={&lt;Icon name=&quot;Actions/edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;ic_plus&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconRight={&lt;Icon name=&quot;ic_arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} label=&quot;Кнопка&quot; iconLeft={&lt;Icon name=&quot;ic_plus&quot; /&gt;} iconRight={&lt;Icon name=&quot;ic_arrow_right&quot; /&gt;} /&gt;
+        &lt;Button size={size} icon={&lt;Icon name=&quot;ic_edit&quot; /&gt;} aria-label=&quot;Изменить&quot; /&gt;
       &lt;/div&gt;
     ))}
   &lt;/div&gt;
@@ -1779,7 +1779,7 @@ import { Icon } from '../../icons';</code></pre>
                 &lt;Button size={size} variant={variant} state={state} label=&quot;Кнопка&quot; /&gt;
               &lt;/td&gt;,
               &lt;td key={size + &#39;i&#39;}&gt;
-                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;Other/circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
+                &lt;Button size={size} variant={variant} state={state} icon={&lt;Icon name=&quot;ic_circle&quot; /&gt;} aria-label=&quot;Иконка&quot; /&gt;
               &lt;/td&gt;,
             ])}
           &lt;/tr&gt;
@@ -2058,7 +2058,7 @@ import { InputField } from './InputField';</code></pre>
     placeholder=&quot;+7 (000) 000-00-00&quot;
     error={false}
     disabled={false}
-    icon={&lt;Icon name=&quot;Actions/search&quot; /&gt;}
+    icon={&lt;Icon name=&quot;ic_search&quot; /&gt;}
   /&gt;
 &lt;/div&gt;;</code></pre>
               
@@ -2148,7 +2148,7 @@ src/foundations/Icons.stories.tsx: (62:0)
 ./src/foundations/Icons.stories.tsx:
 import { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
-import { Icon, iconPaths, figmaNames, type IconName } from &#39;../icons&#39;;
+import { Icon, iconPaths, iconGroups, type IconName } from &#39;../icons&#39;;
 import &#39;./foundations.css&#39;;
 
 const ALL = Object.keys(iconPaths) as IconName[];
@@ -2161,7 +2161,7 @@ function Gallery() {
     const map = new Map&lt;string, IconName[]&gt;();
     for (const n of ALL) {
       if (s &amp;&amp; !n.toLowerCase().includes(s)) continue;
-      const g = n.includes(&#39;/&#39;) ? n.split(&#39;/&#39;)[0] : &#39;Без группы&#39;;
+      const g = iconGroups[n];
       map.set(g, [...(map.get(g) ?? []), n]);
     }
     return map;
@@ -2180,8 +2180,8 @@ function Gallery() {
   return (
     &lt;div className=&quot;fd&quot;&gt;
       &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
-        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как у компонента в Figma.
-        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;Navigation/close&quot; /&gt;&#39;}&lt;/code&gt;
+        {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как в приложениях iOS и Android; в Figma компонент называется «Группа/ic_имя».
+        Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;ic_close&quot; /&gt;&#39;}&lt;/code&gt;
       &lt;/p&gt;
       &lt;input
         className=&quot;fd-search text-body-regular&quot;
@@ -2195,9 +2195,9 @@ function Gallery() {
           &lt;h2 className=&quot;text-h3-bold&quot;&gt;{g}&lt;/h2&gt;
           &lt;div className=&quot;fd-icons&quot;&gt;
             {list.map((n) =&gt; (
-              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={figmaNames[n] ? `В Figma: «${figmaNames[n]}»` : n}&gt;
+              &lt;button key={n} type=&quot;button&quot; className=&quot;fd-icon&quot; onClick={() =&gt; copy(n)} title={`В Figma: ${iconGroups[n]}/${n}`}&gt;
                 &lt;Icon name={n} /&gt;
-                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n.split(&#39;/&#39;).pop()}&lt;/span&gt;
+                &lt;span className=&quot;text-caption-regular&quot;&gt;{copied === n ? &#39;скопировано&#39; : n}&lt;/span&gt;
               &lt;/button&gt;
             ))}
           &lt;/div&gt;
