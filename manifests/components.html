@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">9/9 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">9/9 infos</a><span class="filter-pill ok" aria-disabled="true">28 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">10/10 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">30 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1956,6 +1956,248 @@ export const Typography: StoryObj = {
   </div>
 </article>
 <article
+  id="foundations-dictionary"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Словарь">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Словарь</h2>
+      <div class="badges">
+        <label for="c-8-foundations-dictionary-err" class="badge err as-toggle">API error</label>
+        <label for="c-8-foundations-dictionary-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-8-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Dictionary.stories.tsx">foundations-dictionary · ./src/foundations/Dictionary.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-8-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-8-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Dictionary.stories.tsx: (137:0)
+&gt; 137 | const meta: Meta = {
+      | ^
+
+./src/foundations/Dictionary.stories.tsx:
+import React, { useMemo, useState } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import dictionary from &#39;../../dictionary/terms.json&#39;;
+import rulesRaw from &#39;../../dictionary/_rules.md?raw&#39;;
+import &#39;./foundations.css&#39;;
+
+// Страница собирается из dictionary/terms.json и dictionary/_rules.md — новое слово появляется здесь само при сборке.
+
+type Term = { id: string; group: string; words: string[]; meaning: string; note?: string; old?: string[] };
+const groups = dictionary.groups as Record&lt;string, string&gt;;
+const terms = dictionary.terms as Term[];
+
+// Правила без заголовка и служебной строки про сборку
+const rules = rulesRaw
+  .replace(/^# .*\n/, &#39;&#39;)
+  .split(&#39;\n&#39;)
+  .filter((l: string) =&gt; !/build_dictionary|собирается из/.test(l))
+  .join(&#39;\n&#39;)
+  .trim();
+
+function Terms() {
+  const [q, setQ] = useState(&#39;&#39;);
+  const list = useMemo(() =&gt; {
+    const s = q.trim().toLowerCase();
+    if (!s) return terms;
+    return terms.filter((t) =&gt;
+      [...t.words, t.meaning, t.note ?? &#39;&#39;, ...(t.old ?? [])].some((x) =&gt; x.toLowerCase().includes(s)),
+    );
+  }, [q]);
+
+  return (
+    &lt;div className=&quot;fd&quot;&gt;
+      &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
+        Один словарь для дизайна и кода: токены, компоненты и свойства называются одинаково в Figma, вебе, Android и iOS. {terms.length} терминов.
+        Новое слово добавляется в словарь тем же коммитом, где понадобилось, и появляется здесь при следующей сборке.
+      &lt;/p&gt;
+      &lt;input className=&quot;fd-search text-body-regular&quot; placeholder=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={(e) =&gt; setQ(e.target.value)} /&gt;
+      {list.length === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
+      {Object.entries(groups).map(([g, title]) =&gt; {
+        const items = list.filter((t) =&gt; t.group === g);
+        if (!items.length) return null;
+        return (
+          &lt;section key={g}&gt;
+            &lt;h2 className=&quot;text-h3-bold&quot;&gt;{title}&lt;/h2&gt;
+            &lt;table className=&quot;fd-table fd-dict&quot;&gt;
+              &lt;colgroup&gt;&lt;col style={{ width: &#39;28%&#39; }} /&gt;&lt;col /&gt;&lt;col style={{ width: &#39;24%&#39; }} /&gt;&lt;/colgroup&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;Слово&lt;/th&gt;&lt;th&gt;Смысл&lt;/th&gt;&lt;th&gt;Не использовать&lt;/th&gt;&lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody&gt;
+                {items.map((t) =&gt; (
+                  &lt;tr key={t.id}&gt;
+                    &lt;td className=&quot;fd-name text-body-small-bold&quot;&gt;{t.words.map((w) =&gt; &lt;code key={w} className=&quot;fd-word&quot;&gt;{w}&lt;/code&gt;)}&lt;/td&gt;
+                    &lt;td className=&quot;text-body-small-regular&quot;&gt;
+                      {t.meaning}
+                      {t.note &amp;&amp; &lt;div className=&quot;fd-muted text-caption-regular&quot;&gt;{t.note}&lt;/div&gt;}
+                    &lt;/td&gt;
+                    &lt;td className=&quot;fd-code&quot;&gt;{(t.old ?? []).join(&#39;, &#39;)}&lt;/td&gt;
+                  &lt;/tr&gt;
+                ))}
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/section&gt;
+        );
+      })}
+    &lt;/div&gt;
+  );
+}
+
+// Простой разбор Markdown правил: заголовки, абзацы, списки, таблицы, `код`, **жирный**
+function inline(text: string, key = 0): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) =&gt;
+    part.startsWith(&#39;`&#39;) ? &lt;code key={`${key}-${i}`}&gt;{part.slice(1, -1)}&lt;/code&gt;
+    : part.startsWith(&#39;**&#39;) ? &lt;b key={`${key}-${i}`}&gt;{inline(part.slice(2, -2), key * 100 + i)}&lt;/b&gt;
+    : part,
+  );
+}
+
+function renderMd(md: string) {
+  const out: React.ReactNode[] = [];
+  const lines = md.split(&#39;\n&#39;);
+  let i = 0;
+  while (i &lt; lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    const h = l.match(/^(#{2,4}) (.*)/);
+    if (h) { out.push(h[1].length === 2 ? &lt;h2 key={i} className=&quot;text-h3-bold&quot;&gt;{inline(h[2], i)}&lt;/h2&gt; : &lt;h3 key={i} className=&quot;text-body-bold&quot;&gt;{inline(h[2], i)}&lt;/h3&gt;); i++; continue; }
+    if (l.startsWith(&#39;|&#39;)) {
+      const rows: string[][] = [];
+      while (i &lt; lines.length &amp;&amp; lines[i].startsWith(&#39;|&#39;)) {
+        if (!/^\|[\s|:-]+\|$/.test(lines[i])) rows.push(lines[i].slice(1, -1).split(&#39;|&#39;).map((c) =&gt; c.trim()));
+        i++;
+      }
+      const [head, ...body] = rows;
+      out.push(
+        &lt;table key={i} className=&quot;text-body-small-regular&quot;&gt;
+          &lt;thead&gt;&lt;tr&gt;{head.map((c, j) =&gt; &lt;th key={j}&gt;{inline(c, j)}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;{body.map((r, k) =&gt; &lt;tr key={k}&gt;{r.map((c, j) =&gt; &lt;td key={j}&gt;{inline(c, j)}&lt;/td&gt;)}&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;/table&gt;,
+      );
+      continue;
+    }
+    if (/^\s*(\d+\.|-) /.test(l)) {
+      const ordered = /^\d+\./.test(l.trim());
+      const items: { text: string; sub: string[] }[] = [];
+      while (i &lt; lines.length &amp;&amp; /^\s*(\d+\.|-) /.test(lines[i])) {
+        const nested = /^\s{2,}/.test(lines[i]);
+        const text = lines[i].replace(/^\s*(\d+\.|-) /, &#39;&#39;);
+        if (nested &amp;&amp; items.length) items[items.length - 1].sub.push(text); else items.push({ text, sub: [] });
+        i++;
+      }
+      const List = ordered ? &#39;ol&#39; : &#39;ul&#39;;
+      out.push(
+        &lt;List key={i} className=&quot;text-body-small-regular&quot;&gt;
+          {items.map((it, k) =&gt; (
+            &lt;li key={k}&gt;{inline(it.text, k)}{it.sub.length &gt; 0 &amp;&amp; &lt;ul&gt;{it.sub.map((s2, m) =&gt; &lt;li key={m}&gt;{inline(s2, m)}&lt;/li&gt;)}&lt;/ul&gt;}&lt;/li&gt;
+          ))}
+        &lt;/List&gt;,
+      );
+      continue;
+    }
+    const para: string[] = [];
+    while (i &lt; lines.length &amp;&amp; lines[i].trim() &amp;&amp; !/^(#|\||\s*(\d+\.|-) )/.test(lines[i])) { para.push(lines[i]); i++; }
+    out.push(&lt;p key={i} className=&quot;text-body-small-regular&quot;&gt;{inline(para.join(&#39; &#39;), i)}&lt;/p&gt;);
+  }
+  return out;
+}
+
+function Rules() {
+  return (
+    &lt;div className=&quot;fd fd-md&quot;&gt;
+      {renderMd(rules)}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Словарь&#39;,
+  id: &#39;foundations-dictionary&#39;,
+  parameters: { layout: &#39;padded&#39;, controls: { disable: true } },
+};
+export default meta;
+
+export const Termins: StoryObj = { name: &#39;Термины&#39;, render: () =&gt; &lt;Terms /&gt; };
+export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, render: () =&gt; &lt;Rules /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Словарь } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Термины</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Termins = () =&gt; &lt;Terms /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Правила имён</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Pravila = () =&gt; &lt;Rules /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="foundations-colors"
   class="card 
   has-error
@@ -1970,9 +2212,9 @@ export const Typography: StoryObj = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-8-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-8-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-8-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-9-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1984,9 +2226,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-8-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-8-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3101,7 +3343,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">3</span>
+            <span class="group-count">4</span>
           </label>
           <div class="group-cards">
 <article
@@ -3473,14 +3715,256 @@ export const Typography: StoryObj = {
   
   no-doc-error"
   role="listitem"
+  aria-label="Словарь">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Словарь</h2>
+      <div class="badges">
+        <label for="c-error-2-foundations-dictionary-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-foundations-dictionary-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-2-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Dictionary.stories.tsx">foundations-dictionary · ./src/foundations/Dictionary.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Dictionary.stories.tsx: (137:0)
+&gt; 137 | const meta: Meta = {
+      | ^
+
+./src/foundations/Dictionary.stories.tsx:
+import React, { useMemo, useState } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import dictionary from &#39;../../dictionary/terms.json&#39;;
+import rulesRaw from &#39;../../dictionary/_rules.md?raw&#39;;
+import &#39;./foundations.css&#39;;
+
+// Страница собирается из dictionary/terms.json и dictionary/_rules.md — новое слово появляется здесь само при сборке.
+
+type Term = { id: string; group: string; words: string[]; meaning: string; note?: string; old?: string[] };
+const groups = dictionary.groups as Record&lt;string, string&gt;;
+const terms = dictionary.terms as Term[];
+
+// Правила без заголовка и служебной строки про сборку
+const rules = rulesRaw
+  .replace(/^# .*\n/, &#39;&#39;)
+  .split(&#39;\n&#39;)
+  .filter((l: string) =&gt; !/build_dictionary|собирается из/.test(l))
+  .join(&#39;\n&#39;)
+  .trim();
+
+function Terms() {
+  const [q, setQ] = useState(&#39;&#39;);
+  const list = useMemo(() =&gt; {
+    const s = q.trim().toLowerCase();
+    if (!s) return terms;
+    return terms.filter((t) =&gt;
+      [...t.words, t.meaning, t.note ?? &#39;&#39;, ...(t.old ?? [])].some((x) =&gt; x.toLowerCase().includes(s)),
+    );
+  }, [q]);
+
+  return (
+    &lt;div className=&quot;fd&quot;&gt;
+      &lt;p className=&quot;fd-lead text-body-regular&quot;&gt;
+        Один словарь для дизайна и кода: токены, компоненты и свойства называются одинаково в Figma, вебе, Android и iOS. {terms.length} терминов.
+        Новое слово добавляется в словарь тем же коммитом, где понадобилось, и появляется здесь при следующей сборке.
+      &lt;/p&gt;
+      &lt;input className=&quot;fd-search text-body-regular&quot; placeholder=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={(e) =&gt; setQ(e.target.value)} /&gt;
+      {list.length === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
+      {Object.entries(groups).map(([g, title]) =&gt; {
+        const items = list.filter((t) =&gt; t.group === g);
+        if (!items.length) return null;
+        return (
+          &lt;section key={g}&gt;
+            &lt;h2 className=&quot;text-h3-bold&quot;&gt;{title}&lt;/h2&gt;
+            &lt;table className=&quot;fd-table fd-dict&quot;&gt;
+              &lt;colgroup&gt;&lt;col style={{ width: &#39;28%&#39; }} /&gt;&lt;col /&gt;&lt;col style={{ width: &#39;24%&#39; }} /&gt;&lt;/colgroup&gt;
+              &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;Слово&lt;/th&gt;&lt;th&gt;Смысл&lt;/th&gt;&lt;th&gt;Не использовать&lt;/th&gt;&lt;/tr&gt;
+              &lt;/thead&gt;
+              &lt;tbody&gt;
+                {items.map((t) =&gt; (
+                  &lt;tr key={t.id}&gt;
+                    &lt;td className=&quot;fd-name text-body-small-bold&quot;&gt;{t.words.map((w) =&gt; &lt;code key={w} className=&quot;fd-word&quot;&gt;{w}&lt;/code&gt;)}&lt;/td&gt;
+                    &lt;td className=&quot;text-body-small-regular&quot;&gt;
+                      {t.meaning}
+                      {t.note &amp;&amp; &lt;div className=&quot;fd-muted text-caption-regular&quot;&gt;{t.note}&lt;/div&gt;}
+                    &lt;/td&gt;
+                    &lt;td className=&quot;fd-code&quot;&gt;{(t.old ?? []).join(&#39;, &#39;)}&lt;/td&gt;
+                  &lt;/tr&gt;
+                ))}
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/section&gt;
+        );
+      })}
+    &lt;/div&gt;
+  );
+}
+
+// Простой разбор Markdown правил: заголовки, абзацы, списки, таблицы, `код`, **жирный**
+function inline(text: string, key = 0): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) =&gt;
+    part.startsWith(&#39;`&#39;) ? &lt;code key={`${key}-${i}`}&gt;{part.slice(1, -1)}&lt;/code&gt;
+    : part.startsWith(&#39;**&#39;) ? &lt;b key={`${key}-${i}`}&gt;{inline(part.slice(2, -2), key * 100 + i)}&lt;/b&gt;
+    : part,
+  );
+}
+
+function renderMd(md: string) {
+  const out: React.ReactNode[] = [];
+  const lines = md.split(&#39;\n&#39;);
+  let i = 0;
+  while (i &lt; lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    const h = l.match(/^(#{2,4}) (.*)/);
+    if (h) { out.push(h[1].length === 2 ? &lt;h2 key={i} className=&quot;text-h3-bold&quot;&gt;{inline(h[2], i)}&lt;/h2&gt; : &lt;h3 key={i} className=&quot;text-body-bold&quot;&gt;{inline(h[2], i)}&lt;/h3&gt;); i++; continue; }
+    if (l.startsWith(&#39;|&#39;)) {
+      const rows: string[][] = [];
+      while (i &lt; lines.length &amp;&amp; lines[i].startsWith(&#39;|&#39;)) {
+        if (!/^\|[\s|:-]+\|$/.test(lines[i])) rows.push(lines[i].slice(1, -1).split(&#39;|&#39;).map((c) =&gt; c.trim()));
+        i++;
+      }
+      const [head, ...body] = rows;
+      out.push(
+        &lt;table key={i} className=&quot;text-body-small-regular&quot;&gt;
+          &lt;thead&gt;&lt;tr&gt;{head.map((c, j) =&gt; &lt;th key={j}&gt;{inline(c, j)}&lt;/th&gt;)}&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;{body.map((r, k) =&gt; &lt;tr key={k}&gt;{r.map((c, j) =&gt; &lt;td key={j}&gt;{inline(c, j)}&lt;/td&gt;)}&lt;/tr&gt;)}&lt;/tbody&gt;
+        &lt;/table&gt;,
+      );
+      continue;
+    }
+    if (/^\s*(\d+\.|-) /.test(l)) {
+      const ordered = /^\d+\./.test(l.trim());
+      const items: { text: string; sub: string[] }[] = [];
+      while (i &lt; lines.length &amp;&amp; /^\s*(\d+\.|-) /.test(lines[i])) {
+        const nested = /^\s{2,}/.test(lines[i]);
+        const text = lines[i].replace(/^\s*(\d+\.|-) /, &#39;&#39;);
+        if (nested &amp;&amp; items.length) items[items.length - 1].sub.push(text); else items.push({ text, sub: [] });
+        i++;
+      }
+      const List = ordered ? &#39;ol&#39; : &#39;ul&#39;;
+      out.push(
+        &lt;List key={i} className=&quot;text-body-small-regular&quot;&gt;
+          {items.map((it, k) =&gt; (
+            &lt;li key={k}&gt;{inline(it.text, k)}{it.sub.length &gt; 0 &amp;&amp; &lt;ul&gt;{it.sub.map((s2, m) =&gt; &lt;li key={m}&gt;{inline(s2, m)}&lt;/li&gt;)}&lt;/ul&gt;}&lt;/li&gt;
+          ))}
+        &lt;/List&gt;,
+      );
+      continue;
+    }
+    const para: string[] = [];
+    while (i &lt; lines.length &amp;&amp; lines[i].trim() &amp;&amp; !/^(#|\||\s*(\d+\.|-) )/.test(lines[i])) { para.push(lines[i]); i++; }
+    out.push(&lt;p key={i} className=&quot;text-body-small-regular&quot;&gt;{inline(para.join(&#39; &#39;), i)}&lt;/p&gt;);
+  }
+  return out;
+}
+
+function Rules() {
+  return (
+    &lt;div className=&quot;fd fd-md&quot;&gt;
+      {renderMd(rules)}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Словарь&#39;,
+  id: &#39;foundations-dictionary&#39;,
+  parameters: { layout: &#39;padded&#39;, controls: { disable: true } },
+};
+export default meta;
+
+export const Termins: StoryObj = { name: &#39;Термины&#39;, render: () =&gt; &lt;Terms /&gt; };
+export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, render: () =&gt; &lt;Rules /&gt; };
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Словарь } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Термины</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Termins = () =&gt; &lt;Terms /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Правила имён</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Pravila = () =&gt; &lt;Rules /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="Цвета">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-error-2-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-2-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-3-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-3-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3492,9 +3976,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-3-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

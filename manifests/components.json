@@ -229,6 +229,28 @@
         }
       ]
     },
+    "foundations-dictionary": {
+      "id": "foundations-dictionary",
+      "path": "./src/foundations/Dictionary.stories.tsx",
+      "name": "Словарь",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/foundations/Dictionary.stories.tsx: (137:0)\n> 137 | const meta: Meta = {\n      | ^\n\n./src/foundations/Dictionary.stories.tsx:\nimport React, { useMemo, useState } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport dictionary from '../../dictionary/terms.json';\nimport rulesRaw from '../../dictionary/_rules.md?raw';\nimport './foundations.css';\n\n// Страница собирается из dictionary/terms.json и dictionary/_rules.md — новое слово появляется здесь само при сборке.\n\ntype Term = { id: string; group: string; words: string[]; meaning: string; note?: string; old?: string[] };\nconst groups = dictionary.groups as Record<string, string>;\nconst terms = dictionary.terms as Term[];\n\n// Правила без заголовка и служебной строки про сборку\nconst rules = rulesRaw\n  .replace(/^# .*\\n/, '')\n  .split('\\n')\n  .filter((l: string) => !/build_dictionary|собирается из/.test(l))\n  .join('\\n')\n  .trim();\n\nfunction Terms() {\n  const [q, setQ] = useState('');\n  const list = useMemo(() => {\n    const s = q.trim().toLowerCase();\n    if (!s) return terms;\n    return terms.filter((t) =>\n      [...t.words, t.meaning, t.note ?? '', ...(t.old ?? [])].some((x) => x.toLowerCase().includes(s)),\n    );\n  }, [q]);\n\n  return (\n    <div className=\"fd\">\n      <p className=\"fd-lead text-body-regular\">\n        Один словарь для дизайна и кода: токены, компоненты и свойства называются одинаково в Figma, вебе, Android и iOS. {terms.length} терминов.\n        Новое слово добавляется в словарь тем же коммитом, где понадобилось, и появляется здесь при следующей сборке.\n      </p>\n      <input className=\"fd-search text-body-regular\" placeholder=\"Поиск: слово, смысл или старое имя\" value={q} onChange={(e) => setQ(e.target.value)} />\n      {list.length === 0 && <p className=\"fd-muted text-body-regular\">Ничего не нашлось</p>}\n      {Object.entries(groups).map(([g, title]) => {\n        const items = list.filter((t) => t.group === g);\n        if (!items.length) return null;\n        return (\n          <section key={g}>\n            <h2 className=\"text-h3-bold\">{title}</h2>\n            <table className=\"fd-table fd-dict\">\n              <colgroup><col style={{ width: '28%' }} /><col /><col style={{ width: '24%' }} /></colgroup>\n              <thead>\n                <tr><th>Слово</th><th>Смысл</th><th>Не использовать</th></tr>\n              </thead>\n              <tbody>\n                {items.map((t) => (\n                  <tr key={t.id}>\n                    <td className=\"fd-name text-body-small-bold\">{t.words.map((w) => <code key={w} className=\"fd-word\">{w}</code>)}</td>\n                    <td className=\"text-body-small-regular\">\n                      {t.meaning}\n                      {t.note && <div className=\"fd-muted text-caption-regular\">{t.note}</div>}\n                    </td>\n                    <td className=\"fd-code\">{(t.old ?? []).join(', ')}</td>\n                  </tr>\n                ))}\n              </tbody>\n            </table>\n          </section>\n        );\n      })}\n    </div>\n  );\n}\n\n// Простой разбор Markdown правил: заголовки, абзацы, списки, таблицы, `код`, **жирный**\nfunction inline(text: string, key = 0): React.ReactNode[] {\n  return text.split(/(\\*\\*[^*]+\\*\\*|`[^`]+`)/g).filter(Boolean).map((part, i) =>\n    part.startsWith('`') ? <code key={`${key}-${i}`}>{part.slice(1, -1)}</code>\n    : part.startsWith('**') ? <b key={`${key}-${i}`}>{inline(part.slice(2, -2), key * 100 + i)}</b>\n    : part,\n  );\n}\n\nfunction renderMd(md: string) {\n  const out: React.ReactNode[] = [];\n  const lines = md.split('\\n');\n  let i = 0;\n  while (i < lines.length) {\n    const l = lines[i];\n    if (!l.trim()) { i++; continue; }\n    const h = l.match(/^(#{2,4}) (.*)/);\n    if (h) { out.push(h[1].length === 2 ? <h2 key={i} className=\"text-h3-bold\">{inline(h[2], i)}</h2> : <h3 key={i} className=\"text-body-bold\">{inline(h[2], i)}</h3>); i++; continue; }\n    if (l.startsWith('|')) {\n      const rows: string[][] = [];\n      while (i < lines.length && lines[i].startsWith('|')) {\n        if (!/^\\|[\\s|:-]+\\|$/.test(lines[i])) rows.push(lines[i].slice(1, -1).split('|').map((c) => c.trim()));\n        i++;\n      }\n      const [head, ...body] = rows;\n      out.push(\n        <table key={i} className=\"text-body-small-regular\">\n          <thead><tr>{head.map((c, j) => <th key={j}>{inline(c, j)}</th>)}</tr></thead>\n          <tbody>{body.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{inline(c, j)}</td>)}</tr>)}</tbody>\n        </table>,\n      );\n      continue;\n    }\n    if (/^\\s*(\\d+\\.|-) /.test(l)) {\n      const ordered = /^\\d+\\./.test(l.trim());\n      const items: { text: string; sub: string[] }[] = [];\n      while (i < lines.length && /^\\s*(\\d+\\.|-) /.test(lines[i])) {\n        const nested = /^\\s{2,}/.test(lines[i]);\n        const text = lines[i].replace(/^\\s*(\\d+\\.|-) /, '');\n        if (nested && items.length) items[items.length - 1].sub.push(text); else items.push({ text, sub: [] });\n        i++;\n      }\n      const List = ordered ? 'ol' : 'ul';\n      out.push(\n        <List key={i} className=\"text-body-small-regular\">\n          {items.map((it, k) => (\n            <li key={k}>{inline(it.text, k)}{it.sub.length > 0 && <ul>{it.sub.map((s2, m) => <li key={m}>{inline(s2, m)}</li>)}</ul>}</li>\n          ))}\n        </List>,\n      );\n      continue;\n    }\n    const para: string[] = [];\n    while (i < lines.length && lines[i].trim() && !/^(#|\\||\\s*(\\d+\\.|-) )/.test(lines[i])) { para.push(lines[i]); i++; }\n    out.push(<p key={i} className=\"text-body-small-regular\">{inline(para.join(' '), i)}</p>);\n  }\n  return out;\n}\n\nfunction Rules() {\n  return (\n    <div className=\"fd fd-md\">\n      {renderMd(rules)}\n    </div>\n  );\n}\n\nconst meta: Meta = {\n  title: 'Основа/Словарь',\n  id: 'foundations-dictionary',\n  parameters: { layout: 'padded', controls: { disable: true } },\n};\nexport default meta;\n\nexport const Termins: StoryObj = { name: 'Термины', render: () => <Terms /> };\nexport const Pravila: StoryObj = { name: 'Правила имён', render: () => <Rules /> };\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-dictionary--termins",
+          "name": "Термины",
+          "snippet": "const Termins = () => <Terms />;"
+        },
+        {
+          "id": "foundations-dictionary--pravila",
+          "name": "Правила имён",
+          "snippet": "const Pravila = () => <Rules />;"
+        }
+      ]
+    },
     "foundations-icons": {
       "id": "foundations-icons",
       "path": "./src/foundations/Icons.stories.tsx",
@@ -277,6 +299,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 105
+    "durationMs": 193
   }
 }
