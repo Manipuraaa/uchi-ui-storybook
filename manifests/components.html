@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -2412,8 +2412,8 @@ const ColorTable = ({ collection }: { collection: &#39;colors&#39; | &#39;compon
                   &lt;td&gt;
                     &lt;div className=&quot;fd-name text-body-small-bold&quot;&gt;
                       {t.path.split(&#39;.&#39;).pop()}
-                      {t.hiddenFromPublishing &amp;&amp; &lt;span className=&quot;fd-badge&quot;&gt;скрыт в Figma&lt;/span&gt;}
-                      {t.status &amp;&amp; t.status !== &#39;ready&#39; &amp;&amp; &lt;span className=&quot;fd-badge&quot;&gt;{t.status}&lt;/span&gt;}
+                      {t.hiddenFromPublishing &amp;&amp; &lt;span className=&quot;fd-note text-caption-regular&quot;&gt;· скрыт в Figma&lt;/span&gt;}
+                      {t.status &amp;&amp; t.status !== &#39;ready&#39; &amp;&amp; &lt;span className=&quot;fd-note text-caption-regular&quot;&gt;· {t.status}&lt;/span&gt;}
                     &lt;/div&gt;
                     &lt;div className=&quot;fd-code&quot;&gt;var({t.cssVar})&lt;/div&gt;
                   &lt;/td&gt;
@@ -4307,8 +4307,8 @@ const ColorTable = ({ collection }: { collection: &#39;colors&#39; | &#39;compon
                   &lt;td&gt;
                     &lt;div className=&quot;fd-name text-body-small-bold&quot;&gt;
                       {t.path.split(&#39;.&#39;).pop()}
-                      {t.hiddenFromPublishing &amp;&amp; &lt;span className=&quot;fd-badge&quot;&gt;скрыт в Figma&lt;/span&gt;}
-                      {t.status &amp;&amp; t.status !== &#39;ready&#39; &amp;&amp; &lt;span className=&quot;fd-badge&quot;&gt;{t.status}&lt;/span&gt;}
+                      {t.hiddenFromPublishing &amp;&amp; &lt;span className=&quot;fd-note text-caption-regular&quot;&gt;· скрыт в Figma&lt;/span&gt;}
+                      {t.status &amp;&amp; t.status !== &#39;ready&#39; &amp;&amp; &lt;span className=&quot;fd-note text-caption-regular&quot;&gt;· {t.status}&lt;/span&gt;}
                     &lt;/div&gt;
                     &lt;div className=&quot;fd-code&quot;&gt;var({t.cssVar})&lt;/div&gt;
                   &lt;/td&gt;
