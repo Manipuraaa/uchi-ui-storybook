@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BPG_1QU4.js";e();
