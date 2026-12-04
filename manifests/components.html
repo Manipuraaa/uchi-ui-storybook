@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -714,6 +714,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Badge } from './Badge';
+import { Button } from '../Button/Button';
 import { Chip } from '../Chip/Chip';
 import { Icon } from '../../icons';</code></pre>
               </div>
@@ -1782,14 +1783,15 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/foundations/Icons.stories.tsx: (62:0)
-&gt; 62 | const meta: Meta = {
+src/foundations/Icons.stories.tsx: (58:0)
+&gt; 58 | const meta: Meta = {
      | ^
 
 ./src/foundations/Icons.stories.tsx:
 import { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import { Icon, iconPaths, iconGroups, type IconName } from &#39;../icons&#39;;
+import { InputField } from &#39;../components/InputField/InputField&#39;;
 import &#39;./foundations.css&#39;;
 
 const ALL = Object.keys(iconPaths) as IconName[];
@@ -1824,12 +1826,7 @@ function Gallery() {
         {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как в приложениях iOS и Android; в Figma компонент называется «Группа/ic_имя».
         Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;ic_close&quot; /&gt;&#39;}&lt;/code&gt;
       &lt;/p&gt;
-      &lt;input
-        className=&quot;fd-search text-body-regular&quot;
-        placeholder=&quot;Поиск по имени&quot;
-        value={q}
-        onChange={(e) =&gt; setQ(e.target.value)}
-      /&gt;
+      &lt;div className=&quot;fd-search&quot;&gt;&lt;InputField label=&quot;Поиск по имени&quot; value={q} onChange={setQ} icon={&lt;Icon name=&quot;ic_search&quot; /&gt;} /&gt;&lt;/div&gt;
       {groups.size === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
       {[...groups].map(([g, list]) =&gt; (
         &lt;section key={g}&gt;
@@ -1877,7 +1874,8 @@ export const Vse: StoryObj = { name: &#39;Все иконки&#39;, render: () =
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Icon } from '../icons';</code></pre>
+                <pre><code>import { Icon } from '../icons';
+import { InputField } from '../components/InputField/InputField';</code></pre>
               </div>
           
           
@@ -2114,7 +2112,7 @@ export const Typography: StoryObj = {
       <h2><span class="status-dot dot-err"></span> Словарь</h2>
       <div class="badges">
         <label for="c-9-foundations-dictionary-err" class="badge err as-toggle">API error</label>
-        <label for="c-9-foundations-dictionary-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
         <label for="c-9-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
         
         
@@ -2141,8 +2139,8 @@ export const Typography: StoryObj = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/foundations/Dictionary.stories.tsx: (137:0)
-&gt; 137 | const meta: Meta = {
+src/foundations/Dictionary.stories.tsx: (139:0)
+&gt; 139 | const meta: Meta = {
       | ^
 
 ./src/foundations/Dictionary.stories.tsx:
@@ -2150,6 +2148,8 @@ import React, { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import dictionary from &#39;../../dictionary/terms.json&#39;;
 import rulesRaw from &#39;../../dictionary/_rules.md?raw&#39;;
+import { InputField } from &#39;../components/InputField/InputField&#39;;
+import { Icon } from &#39;../icons&#39;;
 import &#39;./foundations.css&#39;;
 
 // Страница собирается из dictionary/terms.json и dictionary/_rules.md — новое слово появляется здесь само при сборке.
@@ -2182,7 +2182,7 @@ function Terms() {
         Один словарь для дизайна и кода: токены, компоненты и свойства называются одинаково в Figma, вебе, Android и iOS. {terms.length} терминов.
         Новое слово добавляется в словарь тем же коммитом, где понадобилось, и появляется здесь при следующей сборке.
       &lt;/p&gt;
-      &lt;input className=&quot;fd-search text-body-regular&quot; placeholder=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={(e) =&gt; setQ(e.target.value)} /&gt;
+      &lt;div className=&quot;fd-search&quot;&gt;&lt;InputField label=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={setQ} icon={&lt;Icon name=&quot;ic_search&quot; /&gt;} /&gt;&lt;/div&gt;
       {list.length === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
       {Object.entries(groups).map(([g, title]) =&gt; {
         const items = list.filter((t) =&gt; t.group === g);
@@ -2301,10 +2301,6 @@ export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, rend
       <div class="note-title">Info</div>
       <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
     </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Словарь } from &#39;my-design-system&#39;;</div>
-    </div>
         </div>
     
     
@@ -2312,7 +2308,13 @@ export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, rend
           
           
           
-          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Icon } from '../icons';
+import { InputField } from '../components/InputField/InputField';</code></pre>
+              </div>
           
           
             <div class="note ok">
@@ -2597,6 +2599,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Badge } from './Badge';
+import { Button } from '../Button/Button';
 import { Chip } from '../Chip/Chip';
 import { Icon } from '../../icons';</code></pre>
               </div>
@@ -3675,14 +3678,15 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/foundations/Icons.stories.tsx: (62:0)
-&gt; 62 | const meta: Meta = {
+src/foundations/Icons.stories.tsx: (58:0)
+&gt; 58 | const meta: Meta = {
      | ^
 
 ./src/foundations/Icons.stories.tsx:
 import { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import { Icon, iconPaths, iconGroups, type IconName } from &#39;../icons&#39;;
+import { InputField } from &#39;../components/InputField/InputField&#39;;
 import &#39;./foundations.css&#39;;
 
 const ALL = Object.keys(iconPaths) as IconName[];
@@ -3717,12 +3721,7 @@ function Gallery() {
         {ALL.length} иконок кита, 24×24, цвет — &lt;code&gt;currentColor&lt;/code&gt;. Имя — как в приложениях iOS и Android; в Figma компонент называется «Группа/ic_имя».
         Нажми на иконку, чтобы скопировать имя. В коде: &lt;code&gt;{&#39;&lt;Icon name=&quot;ic_close&quot; /&gt;&#39;}&lt;/code&gt;
       &lt;/p&gt;
-      &lt;input
-        className=&quot;fd-search text-body-regular&quot;
-        placeholder=&quot;Поиск по имени&quot;
-        value={q}
-        onChange={(e) =&gt; setQ(e.target.value)}
-      /&gt;
+      &lt;div className=&quot;fd-search&quot;&gt;&lt;InputField label=&quot;Поиск по имени&quot; value={q} onChange={setQ} icon={&lt;Icon name=&quot;ic_search&quot; /&gt;} /&gt;&lt;/div&gt;
       {groups.size === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
       {[...groups].map(([g, list]) =&gt; (
         &lt;section key={g}&gt;
@@ -3770,7 +3769,8 @@ export const Vse: StoryObj = { name: &#39;Все иконки&#39;, render: () =
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Icon } from '../icons';</code></pre>
+                <pre><code>import { Icon } from '../icons';
+import { InputField } from '../components/InputField/InputField';</code></pre>
               </div>
           
           
@@ -4007,7 +4007,7 @@ export const Typography: StoryObj = {
       <h2><span class="status-dot dot-err"></span> Словарь</h2>
       <div class="badges">
         <label for="c-error-2-foundations-dictionary-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-foundations-dictionary-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-2-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
         <label for="c-error-2-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
         
         
@@ -4034,8 +4034,8 @@ export const Typography: StoryObj = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/foundations/Dictionary.stories.tsx: (137:0)
-&gt; 137 | const meta: Meta = {
+src/foundations/Dictionary.stories.tsx: (139:0)
+&gt; 139 | const meta: Meta = {
       | ^
 
 ./src/foundations/Dictionary.stories.tsx:
@@ -4043,6 +4043,8 @@ import React, { useMemo, useState } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import dictionary from &#39;../../dictionary/terms.json&#39;;
 import rulesRaw from &#39;../../dictionary/_rules.md?raw&#39;;
+import { InputField } from &#39;../components/InputField/InputField&#39;;
+import { Icon } from &#39;../icons&#39;;
 import &#39;./foundations.css&#39;;
 
 // Страница собирается из dictionary/terms.json и dictionary/_rules.md — новое слово появляется здесь само при сборке.
@@ -4075,7 +4077,7 @@ function Terms() {
         Один словарь для дизайна и кода: токены, компоненты и свойства называются одинаково в Figma, вебе, Android и iOS. {terms.length} терминов.
         Новое слово добавляется в словарь тем же коммитом, где понадобилось, и появляется здесь при следующей сборке.
       &lt;/p&gt;
-      &lt;input className=&quot;fd-search text-body-regular&quot; placeholder=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={(e) =&gt; setQ(e.target.value)} /&gt;
+      &lt;div className=&quot;fd-search&quot;&gt;&lt;InputField label=&quot;Поиск: слово, смысл или старое имя&quot; value={q} onChange={setQ} icon={&lt;Icon name=&quot;ic_search&quot; /&gt;} /&gt;&lt;/div&gt;
       {list.length === 0 &amp;&amp; &lt;p className=&quot;fd-muted text-body-regular&quot;&gt;Ничего не нашлось&lt;/p&gt;}
       {Object.entries(groups).map(([g, title]) =&gt; {
         const items = list.filter((t) =&gt; t.group === g);
@@ -4194,10 +4196,6 @@ export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, rend
       <div class="note-title">Info</div>
       <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
     </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Словарь } from &#39;my-design-system&#39;;</div>
-    </div>
         </div>
     
     
@@ -4205,7 +4203,13 @@ export const Pravila: StoryObj = { name: &#39;Правила имён&#39;, rend
           
           
           
-          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Icon } from '../icons';
+import { InputField } from '../components/InputField/InputField';</code></pre>
+              </div>
           
           
             <div class="note ok">
