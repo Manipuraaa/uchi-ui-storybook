@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,f as r,l as i,p as a}from"./iframe-B9d5VIPp.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,pre:`pre`,strong:`strong`,ul:`ul`,...a(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(n,{title:`Введение`,id:`introduction`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,f as r,l as i,p as a}from"./iframe-Dd5VbeYm.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,pre:`pre`,strong:`strong`,ul:`ul`,...a(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(n,{title:`Введение`,id:`introduction`}),`
 `,(0,c.jsx)(t.h1,{id:`uchi-ui`,children:`Uchi UI`}),`
 `,(0,c.jsxs)(t.p,{children:[`Дизайн-система Учи.ру: токены, компоненты и правила. Источник — Figma-кит `,(0,c.jsx)(t.strong,{children:`UI-Kit Uchi.ru Mobile App`}),` (core) и репозиторий `,(0,c.jsx)(t.code,{children:`uchi-design-system`}),`.`]}),`
 `,(0,c.jsx)(t.h2,{id:`как-устроены-токены`,children:`Как устроены токены`}),`
