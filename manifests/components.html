@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">12/12 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">12/12 infos</a><span class="filter-pill ok" aria-disabled="true">36 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">14/14 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">14/14 infos</a><span class="filter-pill ok" aria-disabled="true">42 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -1591,6 +1591,203 @@ import { Label } from './Label';</code></pre>
   </div>
 </article>
 <article
+  id="components-list-item"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ListItemCheckbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ListItemCheckbox</h2>
+      <div class="badges">
+        <label for="c-6-components-list-item-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-components-list-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-components-list-item-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/ListItem/ListItem.stories.tsx">components-list-item · ./src/components/ListItem/ListItem.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-6-components-list-item-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-components-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-components-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox, Radio } from '../Controls/Controls';
+import { ListItem, ListItemCheckbox, ListItemRadio } from './ListItem';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Песочница</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Меняй свойства в панели ниже или нажми на строку</div>
+              <pre><code>const Playground = (args) =&gt; &lt;div className=&quot;li-list&quot;&gt;&lt;LiveCheckbox
+  title=&quot;Основной текст&quot;
+  checked=&quot;no&quot;
+  state=&quot;default&quot;
+  description={args.description || undefined}
+/&gt;&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все состояния</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все состояния: строки нажимаются (кроме недоступных)</div>
+              <pre><code>const AllStates = () =&gt; (
+  &lt;div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Checkbox&lt;/h3&gt;
+      &lt;div className=&quot;li-cols&quot;&gt;
+        {states.map((s) =&gt; (
+          &lt;div key={s} className=&quot;li-panel&quot;&gt;
+            &lt;h4 className=&quot;text-caption-bold&quot;&gt;State = {s}&lt;/h4&gt;
+            {checkedCb.flatMap((c) =&gt; [false, true].map((d) =&gt; (
+              &lt;LiveCheckbox key={c + d} state={s} checked={c} title={`Checked = ${c}`} description={d ? &#39;Подпись&#39; : undefined} /&gt;
+            )))}
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Radio&lt;/h3&gt;
+      &lt;div className=&quot;li-cols&quot;&gt;
+        {states.map((s) =&gt; &lt;RadioPanel key={s} state={s} /&gt;)}
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Default&lt;/h3&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;ListItem title=&quot;Без подписи&quot; /&gt;
+        &lt;ListItem title=&quot;С подписью&quot; description=&quot;Подпись&quot; /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Как в продукте</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Как в продукте: выбор одного варианта и нескольких, с «частично выбран» у родителя</div>
+              <pre><code>const InProduct = () =&gt; {
+  const opts = [&#39;Каждый день&#39;, &#39;Раз в неделю&#39;, &#39;Никогда&#39;];
+  const [freq, setFreq] = useState(opts[1]);
+  const subj = [&#39;Математика&#39;, &#39;Русский язык&#39;, &#39;Окружающий мир&#39;];
+  const [picked, setPicked] = useState&lt;string[]&gt;([&#39;Математика&#39;]);
+  const all: CheckboxChecked = picked.length === 0 ? &#39;no&#39; : picked.length === subj.length ? &#39;yes&#39; : &#39;indeterminate&#39;;
+  return (
+    &lt;div className=&quot;li-cols&quot;&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;h4 className=&quot;text-caption-bold&quot;&gt;Выбор одного&lt;/h4&gt;
+        {opts.map((o) =&gt; &lt;ListItemRadio key={o} name=&quot;freq&quot; value={o} title={o} checked={freq === o ? &#39;yes&#39; : &#39;no&#39;} onChange={() =&gt; setFreq(o)} /&gt;)}
+      &lt;/div&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;h4 className=&quot;text-caption-bold&quot;&gt;Выбор нескольких&lt;/h4&gt;
+        &lt;ListItemCheckbox title=&quot;Все предметы&quot; checked={all} onChange={() =&gt; setPicked(all === &#39;yes&#39; ? [] : subj)} /&gt;
+        {subj.map((s) =&gt; (
+          &lt;ListItemCheckbox key={s} title={s} description=&quot;Подпись&quot; checked={picked.includes(s) ? &#39;yes&#39; : &#39;no&#39;}
+            onChange={(v) =&gt; setPicked((l) =&gt; (v === &#39;yes&#39; ? [...l, s] : l.filter((x) =&gt; x !== s)))} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Контролы</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Чекбокс и радиокнопка отдельно — части строк (в Figma `.checkbox` и `.radio` скрыты из публикации). Нажимаются</div>
+              <pre><code>const Controls = () =&gt; {
+  function LiveCb({ c, s }: { c: CheckboxChecked; s: &#39;default&#39; | &#39;disabled&#39; }) { const [v, setV] = useState(c); return &lt;Checkbox checked={v} state={s} onChange={setV} aria-label=&quot;Чекбокс&quot; /&gt;; }
+  function LiveRd({ c, s }: { c: RadioChecked; s: &#39;default&#39; | &#39;disabled&#39; }) { const [v, setV] = useState(c); return &lt;Radio checked={v} state={s} onChange={setV} onClick={() =&gt; v === &#39;yes&#39; &amp;&amp; setV(&#39;no&#39;)} aria-label=&quot;Радиокнопка&quot; /&gt;; }
+  return (
+    &lt;div className=&quot;li-sec&quot;&gt;
+      {states.map((s) =&gt; (
+        &lt;div key={s} className=&quot;li-controls&quot;&gt;
+          &lt;span className=&quot;text-caption&quot; style={{ width: 80, color: &#39;var(--content-secondary)&#39; }}&gt;{s}&lt;/span&gt;
+          {checkedCb.map((c) =&gt; &lt;LiveCb key={c} c={c} s={s} /&gt;)}
+          {checkedRd.map((c) =&gt; &lt;LiveRd key={c} c={c} s={s} /&gt;)}
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-snackbar"
   class="card 
   has-error
@@ -1605,9 +1802,9 @@ import { Label } from './Label';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Snackbar</h2>
       <div class="badges">
-        <label for="c-6-components-snackbar-err" class="badge err as-toggle">API error</label>
-        <label for="c-6-components-snackbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-components-snackbar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-7-components-snackbar-err" class="badge err as-toggle">API error</label>
+        <label for="c-7-components-snackbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-components-snackbar-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1619,9 +1816,9 @@ import { Label } from './Label';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-6-components-snackbar-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-6-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-snackbar-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-7-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1726,6 +1923,132 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   </div>
 </article>
 <article
+  id="components-switch"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-8-components-switch-err" class="badge err as-toggle">API error</label>
+        <label for="c-8-components-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-components-switch-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Switch/Switch.stories.tsx">components-switch · ./src/components/Switch/Switch.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-8-components-switch-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-8-components-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from './Switch';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Песочница</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Меняй свойства в панели ниже или нажми на свитчер</div>
+              <pre><code>const Playground = () =&gt; &lt;LiveSwitch
+  platform=&quot;ios&quot;
+  checked=&quot;no&quot;
+  state=&quot;default&quot;
+  aria-label=&quot;Настройка&quot;
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все состояния</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все состояния обоих наборов. Доступные нажимаются</div>
+              <pre><code>const AllStates = () =&gt; (
+  &lt;table className=&quot;sw-grid&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th /&gt;&lt;th&gt;no&lt;/th&gt;&lt;th&gt;yes&lt;/th&gt;&lt;th&gt;disabled · no&lt;/th&gt;&lt;th&gt;disabled · yes&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      {([&#39;ios&#39;, &#39;android&#39;] as const).map((p) =&gt; (
+        &lt;tr key={p}&gt;
+          &lt;th className=&quot;text-caption&quot;&gt;{p === &#39;ios&#39; ? &#39;Switch / iOS&#39; : &#39;Switch / Android&#39;}&lt;/th&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;no&quot; aria-label=&quot;no&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;yes&quot; aria-label=&quot;yes&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;no&quot; state=&quot;disabled&quot; aria-label=&quot;disabled no&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;yes&quot; state=&quot;disabled&quot; aria-label=&quot;disabled yes&quot; /&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+      ))}
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-tabs"
   class="card 
   has-error
@@ -1740,9 +2063,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-7-components-tabs-err" class="badge err as-toggle">API error</label>
-        <label for="c-7-components-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-components-tabs-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-9-components-tabs-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-components-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-components-tabs-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -1754,9 +2077,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-7-components-tabs-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-7-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-components-tabs-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1895,9 +2218,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Иконки</h2>
       <div class="badges">
-        <label for="c-8-foundations-icons-err" class="badge err as-toggle">API error</label>
-        <label for="c-8-foundations-icons-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-foundations-icons-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-foundations-icons-err" class="badge err as-toggle">API error</label>
+        <label for="c-10-foundations-icons-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-foundations-icons-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1909,9 +2232,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-8-foundations-icons-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-8-foundations-icons-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-foundations-icons-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-foundations-icons-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-10-foundations-icons-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-foundations-icons-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2049,9 +2372,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Основа</h2>
       <div class="badges">
-        <label for="c-9-foundations-err" class="badge err as-toggle">API error</label>
-        <label for="c-9-foundations-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-9-foundations-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-11-foundations-err" class="badge err as-toggle">API error</label>
+        <label for="c-11-foundations-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-11-foundations-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2063,9 +2386,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-9-foundations-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-9-foundations-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-foundations-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-11-foundations-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-foundations-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2251,9 +2574,9 @@ export const Typography: StoryObj = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Словарь</h2>
       <div class="badges">
-        <label for="c-10-foundations-dictionary-err" class="badge err as-toggle">API error</label>
-        <label for="c-10-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-12-foundations-dictionary-err" class="badge err as-toggle">API error</label>
+        <label for="c-12-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2265,9 +2588,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-10-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-10-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-12-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2497,9 +2820,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-11-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-11-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-11-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-13-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-13-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-13-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2511,9 +2834,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-11-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-11-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-13-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2658,7 +2981,7 @@ export const Komponenty: StoryObj = {
           <label for="sb-core-common-0034-typescriptwithoutcompilerapierror--toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)</span>
-            <span class="group-count">8</span>
+            <span class="group-count">10</span>
           </label>
           <div class="group-cards">
 <article
@@ -3625,14 +3948,211 @@ import { Label } from './Label';</code></pre>
   
   no-doc-error"
   role="listitem"
+  aria-label="ListItemCheckbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ListItemCheckbox</h2>
+      <div class="badges">
+        <label for="c-error-6-components-list-item-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-6-components-list-item-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-6-components-list-item-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/ListItem/ListItem.stories.tsx">components-list-item · ./src/components/ListItem/ListItem.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-6-components-list-item-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-6-components-list-item-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-6-components-list-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox, Radio } from '../Controls/Controls';
+import { ListItem, ListItemCheckbox, ListItemRadio } from './ListItem';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Песочница</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Меняй свойства в панели ниже или нажми на строку</div>
+              <pre><code>const Playground = (args) =&gt; &lt;div className=&quot;li-list&quot;&gt;&lt;LiveCheckbox
+  title=&quot;Основной текст&quot;
+  checked=&quot;no&quot;
+  state=&quot;default&quot;
+  description={args.description || undefined}
+/&gt;&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все состояния</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все состояния: строки нажимаются (кроме недоступных)</div>
+              <pre><code>const AllStates = () =&gt; (
+  &lt;div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Checkbox&lt;/h3&gt;
+      &lt;div className=&quot;li-cols&quot;&gt;
+        {states.map((s) =&gt; (
+          &lt;div key={s} className=&quot;li-panel&quot;&gt;
+            &lt;h4 className=&quot;text-caption-bold&quot;&gt;State = {s}&lt;/h4&gt;
+            {checkedCb.flatMap((c) =&gt; [false, true].map((d) =&gt; (
+              &lt;LiveCheckbox key={c + d} state={s} checked={c} title={`Checked = ${c}`} description={d ? &#39;Подпись&#39; : undefined} /&gt;
+            )))}
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Radio&lt;/h3&gt;
+      &lt;div className=&quot;li-cols&quot;&gt;
+        {states.map((s) =&gt; &lt;RadioPanel key={s} state={s} /&gt;)}
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;li-sec&quot;&gt;
+      &lt;h3 className=&quot;text-h4-bold&quot;&gt;List item / Default&lt;/h3&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;ListItem title=&quot;Без подписи&quot; /&gt;
+        &lt;ListItem title=&quot;С подписью&quot; description=&quot;Подпись&quot; /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Как в продукте</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Как в продукте: выбор одного варианта и нескольких, с «частично выбран» у родителя</div>
+              <pre><code>const InProduct = () =&gt; {
+  const opts = [&#39;Каждый день&#39;, &#39;Раз в неделю&#39;, &#39;Никогда&#39;];
+  const [freq, setFreq] = useState(opts[1]);
+  const subj = [&#39;Математика&#39;, &#39;Русский язык&#39;, &#39;Окружающий мир&#39;];
+  const [picked, setPicked] = useState&lt;string[]&gt;([&#39;Математика&#39;]);
+  const all: CheckboxChecked = picked.length === 0 ? &#39;no&#39; : picked.length === subj.length ? &#39;yes&#39; : &#39;indeterminate&#39;;
+  return (
+    &lt;div className=&quot;li-cols&quot;&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;h4 className=&quot;text-caption-bold&quot;&gt;Выбор одного&lt;/h4&gt;
+        {opts.map((o) =&gt; &lt;ListItemRadio key={o} name=&quot;freq&quot; value={o} title={o} checked={freq === o ? &#39;yes&#39; : &#39;no&#39;} onChange={() =&gt; setFreq(o)} /&gt;)}
+      &lt;/div&gt;
+      &lt;div className=&quot;li-panel&quot;&gt;
+        &lt;h4 className=&quot;text-caption-bold&quot;&gt;Выбор нескольких&lt;/h4&gt;
+        &lt;ListItemCheckbox title=&quot;Все предметы&quot; checked={all} onChange={() =&gt; setPicked(all === &#39;yes&#39; ? [] : subj)} /&gt;
+        {subj.map((s) =&gt; (
+          &lt;ListItemCheckbox key={s} title={s} description=&quot;Подпись&quot; checked={picked.includes(s) ? &#39;yes&#39; : &#39;no&#39;}
+            onChange={(v) =&gt; setPicked((l) =&gt; (v === &#39;yes&#39; ? [...l, s] : l.filter((x) =&gt; x !== s)))} /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Контролы</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Чекбокс и радиокнопка отдельно — части строк (в Figma `.checkbox` и `.radio` скрыты из публикации). Нажимаются</div>
+              <pre><code>const Controls = () =&gt; {
+  function LiveCb({ c, s }: { c: CheckboxChecked; s: &#39;default&#39; | &#39;disabled&#39; }) { const [v, setV] = useState(c); return &lt;Checkbox checked={v} state={s} onChange={setV} aria-label=&quot;Чекбокс&quot; /&gt;; }
+  function LiveRd({ c, s }: { c: RadioChecked; s: &#39;default&#39; | &#39;disabled&#39; }) { const [v, setV] = useState(c); return &lt;Radio checked={v} state={s} onChange={setV} onClick={() =&gt; v === &#39;yes&#39; &amp;&amp; setV(&#39;no&#39;)} aria-label=&quot;Радиокнопка&quot; /&gt;; }
+  return (
+    &lt;div className=&quot;li-sec&quot;&gt;
+      {states.map((s) =&gt; (
+        &lt;div key={s} className=&quot;li-controls&quot;&gt;
+          &lt;span className=&quot;text-caption&quot; style={{ width: 80, color: &#39;var(--content-secondary)&#39; }}&gt;{s}&lt;/span&gt;
+          {checkedCb.map((c) =&gt; &lt;LiveCb key={c} c={c} s={s} /&gt;)}
+          {checkedRd.map((c) =&gt; &lt;LiveRd key={c} c={c} s={s} /&gt;)}
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="Snackbar">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Snackbar</h2>
       <div class="badges">
-        <label for="c-error-6-components-snackbar-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-6-components-snackbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-6-components-snackbar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-7-components-snackbar-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-7-components-snackbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-7-components-snackbar-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3644,9 +4164,9 @@ import { Label } from './Label';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-6-components-snackbar-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-6-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-6-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-7-components-snackbar-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-7-components-snackbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-7-components-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3760,14 +4280,140 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   
   no-doc-error"
   role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-error-8-components-switch-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-8-components-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-8-components-switch-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Switch/Switch.stories.tsx">components-switch · ./src/components/Switch/Switch.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-8-components-switch-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-8-components-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-8-components-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from './Switch';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Песочница</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Меняй свойства в панели ниже или нажми на свитчер</div>
+              <pre><code>const Playground = () =&gt; &lt;LiveSwitch
+  platform=&quot;ios&quot;
+  checked=&quot;no&quot;
+  state=&quot;default&quot;
+  aria-label=&quot;Настройка&quot;
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все состояния</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все состояния обоих наборов. Доступные нажимаются</div>
+              <pre><code>const AllStates = () =&gt; (
+  &lt;table className=&quot;sw-grid&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th /&gt;&lt;th&gt;no&lt;/th&gt;&lt;th&gt;yes&lt;/th&gt;&lt;th&gt;disabled · no&lt;/th&gt;&lt;th&gt;disabled · yes&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      {([&#39;ios&#39;, &#39;android&#39;] as const).map((p) =&gt; (
+        &lt;tr key={p}&gt;
+          &lt;th className=&quot;text-caption&quot;&gt;{p === &#39;ios&#39; ? &#39;Switch / iOS&#39; : &#39;Switch / Android&#39;}&lt;/th&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;no&quot; aria-label=&quot;no&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;yes&quot; aria-label=&quot;yes&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;no&quot; state=&quot;disabled&quot; aria-label=&quot;disabled no&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;LiveSwitch platform={p} checked=&quot;yes&quot; state=&quot;disabled&quot; aria-label=&quot;disabled yes&quot; /&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+      ))}
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="Tabs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-error-7-components-tabs-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-7-components-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-7-components-tabs-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-9-components-tabs-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-9-components-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-9-components-tabs-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -3779,9 +4425,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-7-components-tabs-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-7-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-7-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-9-components-tabs-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-9-components-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-9-components-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

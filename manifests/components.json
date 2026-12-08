@@ -194,6 +194,43 @@
       ],
       "import": "import { Icon } from '../../icons';\nimport { Label } from './Label';"
     },
+    "components-list-item": {
+      "id": "components-list-item",
+      "path": "./src/components/ListItem/ListItem.stories.tsx",
+      "name": "ListItemCheckbox",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-list-item--playground",
+          "name": "Песочница",
+          "snippet": "const Playground = (args) => <div className=\"li-list\"><LiveCheckbox\n  title=\"Основной текст\"\n  checked=\"no\"\n  state=\"default\"\n  description={args.description || undefined}\n/></div>;",
+          "description": "Меняй свойства в панели ниже или нажми на строку"
+        },
+        {
+          "id": "components-list-item--all-states",
+          "name": "Все состояния",
+          "snippet": "const AllStates = () => (\n  <div>\n    <div className=\"li-sec\">\n      <h3 className=\"text-h4-bold\">List item / Checkbox</h3>\n      <div className=\"li-cols\">\n        {states.map((s) => (\n          <div key={s} className=\"li-panel\">\n            <h4 className=\"text-caption-bold\">State = {s}</h4>\n            {checkedCb.flatMap((c) => [false, true].map((d) => (\n              <LiveCheckbox key={c + d} state={s} checked={c} title={`Checked = ${c}`} description={d ? 'Подпись' : undefined} />\n            )))}\n          </div>\n        ))}\n      </div>\n    </div>\n    <div className=\"li-sec\">\n      <h3 className=\"text-h4-bold\">List item / Radio</h3>\n      <div className=\"li-cols\">\n        {states.map((s) => <RadioPanel key={s} state={s} />)}\n      </div>\n    </div>\n    <div className=\"li-sec\">\n      <h3 className=\"text-h4-bold\">List item / Default</h3>\n      <div className=\"li-panel\">\n        <ListItem title=\"Без подписи\" />\n        <ListItem title=\"С подписью\" description=\"Подпись\" />\n      </div>\n    </div>\n  </div>\n);",
+          "description": "Все состояния: строки нажимаются (кроме недоступных)"
+        },
+        {
+          "id": "components-list-item--in-product",
+          "name": "Как в продукте",
+          "snippet": "const InProduct = () => {\n  const opts = ['Каждый день', 'Раз в неделю', 'Никогда'];\n  const [freq, setFreq] = useState(opts[1]);\n  const subj = ['Математика', 'Русский язык', 'Окружающий мир'];\n  const [picked, setPicked] = useState<string[]>(['Математика']);\n  const all: CheckboxChecked = picked.length === 0 ? 'no' : picked.length === subj.length ? 'yes' : 'indeterminate';\n  return (\n    <div className=\"li-cols\">\n      <div className=\"li-panel\">\n        <h4 className=\"text-caption-bold\">Выбор одного</h4>\n        {opts.map((o) => <ListItemRadio key={o} name=\"freq\" value={o} title={o} checked={freq === o ? 'yes' : 'no'} onChange={() => setFreq(o)} />)}\n      </div>\n      <div className=\"li-panel\">\n        <h4 className=\"text-caption-bold\">Выбор нескольких</h4>\n        <ListItemCheckbox title=\"Все предметы\" checked={all} onChange={() => setPicked(all === 'yes' ? [] : subj)} />\n        {subj.map((s) => (\n          <ListItemCheckbox key={s} title={s} description=\"Подпись\" checked={picked.includes(s) ? 'yes' : 'no'}\n            onChange={(v) => setPicked((l) => (v === 'yes' ? [...l, s] : l.filter((x) => x !== s)))} />\n        ))}\n      </div>\n    </div>\n  );\n};",
+          "description": "Как в продукте: выбор одного варианта и нескольких, с «частично выбран» у родителя"
+        },
+        {
+          "id": "components-list-item--controls",
+          "name": "Контролы",
+          "snippet": "const Controls = () => {\n  function LiveCb({ c, s }: { c: CheckboxChecked; s: 'default' | 'disabled' }) { const [v, setV] = useState(c); return <Checkbox checked={v} state={s} onChange={setV} aria-label=\"Чекбокс\" />; }\n  function LiveRd({ c, s }: { c: RadioChecked; s: 'default' | 'disabled' }) { const [v, setV] = useState(c); return <Radio checked={v} state={s} onChange={setV} onClick={() => v === 'yes' && setV('no')} aria-label=\"Радиокнопка\" />; }\n  return (\n    <div className=\"li-sec\">\n      {states.map((s) => (\n        <div key={s} className=\"li-controls\">\n          <span className=\"text-caption\" style={{ width: 80, color: 'var(--content-secondary)' }}>{s}</span>\n          {checkedCb.map((c) => <LiveCb key={c} c={c} s={s} />)}\n          {checkedRd.map((c) => <LiveRd key={c} c={c} s={s} />)}\n        </div>\n      ))}\n    </div>\n  );\n};",
+          "description": "Чекбокс и радиокнопка отдельно — части строк (в Figma `.checkbox` и `.radio` скрыты из публикации). Нажимаются"
+        }
+      ],
+      "import": "import { Checkbox, Radio } from '../Controls/Controls';\nimport { ListItem, ListItemCheckbox, ListItemRadio } from './ListItem';"
+    },
     "components-snackbar": {
       "id": "components-snackbar",
       "path": "./src/components/Snackbar/Snackbar.stories.tsx",
@@ -224,6 +261,31 @@
         }
       ],
       "import": "import { Snackbar } from './Snackbar';"
+    },
+    "components-switch": {
+      "id": "components-switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-switch--playground",
+          "name": "Песочница",
+          "snippet": "const Playground = () => <LiveSwitch\n  platform=\"ios\"\n  checked=\"no\"\n  state=\"default\"\n  aria-label=\"Настройка\"\n/>;",
+          "description": "Меняй свойства в панели ниже или нажми на свитчер"
+        },
+        {
+          "id": "components-switch--all-states",
+          "name": "Все состояния",
+          "snippet": "const AllStates = () => (\n  <table className=\"sw-grid\">\n    <thead><tr><th /><th>no</th><th>yes</th><th>disabled · no</th><th>disabled · yes</th></tr></thead>\n    <tbody>\n      {(['ios', 'android'] as const).map((p) => (\n        <tr key={p}>\n          <th className=\"text-caption\">{p === 'ios' ? 'Switch / iOS' : 'Switch / Android'}</th>\n          <td><LiveSwitch platform={p} checked=\"no\" aria-label=\"no\" /></td>\n          <td><LiveSwitch platform={p} checked=\"yes\" aria-label=\"yes\" /></td>\n          <td><LiveSwitch platform={p} checked=\"no\" state=\"disabled\" aria-label=\"disabled no\" /></td>\n          <td><LiveSwitch platform={p} checked=\"yes\" state=\"disabled\" aria-label=\"disabled yes\" /></td>\n        </tr>\n      ))}\n    </tbody>\n  </table>\n);",
+          "description": "Все состояния обоих наборов. Доступные нажимаются"
+        }
+      ],
+      "import": "import { Switch } from './Switch';"
     },
     "components-tabs": {
       "id": "components-tabs",
@@ -361,6 +423,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 180
+    "durationMs": 241
   }
 }
