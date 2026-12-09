@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{G as t}from"./iframe-CV1xfgze.js";function n(e){let[t,n]=(0,r.useState)(e);return(0,r.useEffect)(()=>n(e),[e]),[t,n]}var r;function i(){return(i=e((()=>{r=t()})))()}export{n,i as t};
