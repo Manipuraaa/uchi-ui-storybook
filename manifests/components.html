@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">15/15 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">15/15 infos</a><span class="filter-pill ok" aria-disabled="true">45 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">16/16 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">16/16 infos</a><span class="filter-pill ok" aria-disabled="true">48 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.3s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -2704,6 +2704,225 @@ export const Typography: StoryObj = {
   </div>
 </article>
 <article
+  id="foundations-divider"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Разделитель">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Разделитель</h2>
+      <div class="badges">
+        <label for="c-13-foundations-divider-err" class="badge err as-toggle">API error</label>
+        <label for="c-13-foundations-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-foundations-divider-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Divider.stories.tsx">foundations-divider · ./src/foundations/Divider.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-13-foundations-divider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-13-foundations-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-foundations-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Divider.stories.tsx: (54:0)
+&gt; 54 | const meta: Meta = {
+     | ^
+
+./src/foundations/Divider.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Fragment } from &#39;react&#39;;
+import { ListItemCheckbox } from &#39;../components/ListItem/ListItem&#39;;
+import type { CheckboxChecked } from &#39;../components/Controls/Controls&#39;;
+import { useSynced } from &#39;../../.storybook/useSynced&#39;;
+import &#39;./divider.stories.css&#39;;
+
+/*
+ * Divider — правило, а не компонент (решение 09.12.2026): линия — обводка самого элемента
+ * на нужной стороне, толщина --platform-component-dimensions-divider-divider-thickness (1 px),
+ * цвет --divider. Отдельного React-компонента нет: в ките нет мастера, а в Storybook — только то, что есть в ките.
+ * Классы .dv-* — только для этой страницы.
+ */
+
+const names = [&#39;Гриша Г.&#39;, &#39;Соня К.&#39;, &#39;Кныш С.&#39;];
+
+/** Строка списка с чекбоксом и линией снизу (кроме последней) — нажимается */
+function LiveRow({ title, checked = &#39;no&#39;, line = true }: { title: string; checked?: CheckboxChecked; line?: boolean }) {
+  const [v, setV] = useSynced&lt;CheckboxChecked&gt;(checked);
+  return &lt;ListItemCheckbox className={line ? &#39;dv-line&#39; : undefined} title={title} checked={v} onChange={setV} /&gt;;
+}
+
+function List() {
+  return &lt;div className=&quot;dv-list&quot;&gt;{names.map((n, i) =&gt; &lt;LiveRow key={n} title={n} checked={i === 1 ? &#39;yes&#39; : &#39;no&#39;} /&gt;)}&lt;/div&gt;;
+}
+
+function Blocks() {
+  return (
+    &lt;div className=&quot;dv-blocks&quot;&gt;
+      {[&#39;Первый блок&#39;, &#39;Второй блок&#39;].map((t) =&gt; (
+        &lt;div key={t} className=&quot;dv-block dv-line&quot;&gt;
+          &lt;div className=&quot;text-body-small-bold&quot;&gt;{t}&lt;/div&gt;
+          &lt;div className=&quot;text-body-small-regular dv-muted&quot;&gt;Текст блока&lt;/div&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+/** Так не делаем: отдельный элемент-линия между строками + промежуток списка с двух сторон */
+function Wrong() {
+  return (
+    &lt;div className=&quot;dv-list dv-wrong&quot;&gt;
+      {names.map((n, i) =&gt; (
+        &lt;Fragment key={n}&gt;
+          &lt;LiveRow title={n} line={false} /&gt;
+          {i &lt; names.length - 1 &amp;&amp; &lt;div className=&quot;dv-separate-line&quot; aria-hidden /&gt;}
+        &lt;/Fragment&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Разделитель&#39;,
+  id: &#39;foundations-divider&#39;,
+  tags: [&#39;autodocs&#39;],
+  parameters: {
+    layout: &#39;padded&#39;,
+    controls: { disable: true },
+    actions: { disable: true },
+    interactions: { disable: true },
+    docs: {
+      description: {
+        component: [
+          &#39;Divider — тонкая линия между строками списка и между блоками. **Это не компонент, а правило:** линию рисуют обводкой на нужной стороне самого элемента, внутри него: размер элемента не меняется. Отдельный элемент-линию не вставляем — в раскладке (auto layout, flex) он добавляет лишний слой и промежуток с двух сторон.&#39;,
+          &#39;&#39;,
+          &#39;- **Толщина** — `divider_thickness`, 1 px на всех платформах. Исключение — нативные компоненты с линией 0,5: их рисует платформа.&#39;,
+          &#39;- **Цвет** — `divider` (светлая тема `space_cadet_9`, тёмная `white_9`).&#39;,
+          &#39;- **Где:** в списке — снизу у каждой строки, кроме последней; между блоками — снизу у верхнего блока. Линия на всю ширину элемента, максимальную ширину задаёт контейнер.&#39;,
+          &#39;- **Внутри мастер-компонентов** линия красится своим компонентным токеном (например, `bottom_sheet_divider`), который ссылается на `divider`.&#39;,
+          &#39;&#39;,
+          &#39;**В коде**&#39;,
+          &#39;&#39;,
+          &#39;- Web: у строки `box-shadow: inset 0 calc(-1 * var(--platform-component-dimensions-divider-divider-thickness)) 0 var(--divider);`, у последней — `none`. Как обводка Inside в Figma: линия не меняет высоту строки. `border-bottom` тоже допустим, но добавляет к высоте 1 px.&#39;,
+          &#39;- Android: `HorizontalDivider(thickness = divider_thickness, color = divider)` под строкой или `Modifier.drawBehind` у строки.&#39;,
+          &#39;- iOS: разделитель строки (`separator`) или линия `dividerThickness` снизу у строки, цвет `divider`.&#39;,
+          &#39;&#39;,
+          &#39;Figma: «🟢 Divider», витрина `29038:45`. Спецификация — `components/divider/README.md`.&#39;,
+        ].join(&#39;\n&#39;),
+      },
+    },
+  },
+};
+export default meta;
+type Story = StoryObj;
+
+/** Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются */
+export const ListRows: Story = { name: &#39;Строки списка&#39;, render: () =&gt; &lt;List /&gt; };
+
+/** Между блоками: линия снизу у верхнего блока */
+export const BetweenBlocks: Story = { name: &#39;Между блоками&#39;, render: () =&gt; &lt;Blocks /&gt; };
+
+/** Все примеры — для сверки с витриной Figma (PNG) */
+export const AllExamples: Story = {
+  name: &#39;Все примеры&#39;,
+  render: () =&gt; (
+    &lt;div className=&quot;dv-grid&quot;&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Строки списка&lt;/div&gt;&lt;List /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у каждой строки, кроме последней&lt;/div&gt;&lt;/div&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Между блоками&lt;/div&gt;&lt;Blocks /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у верхнего блока&lt;/div&gt;&lt;/div&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Так не делаем&lt;/div&gt;&lt;Wrong /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Отдельный слой-линия: лишний слой и промежуток с двух сторон&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Fragment } from 'react';
+import { ListItemCheckbox } from '../components/ListItem/ListItem';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Строки списка</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются</div>
+              <pre><code>const ListRows = () =&gt; &lt;List /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Между блоками</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Между блоками: линия снизу у верхнего блока</div>
+              <pre><code>const BetweenBlocks = () =&gt; &lt;Blocks /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все примеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все примеры — для сверки с витриной Figma (PNG)</div>
+              <pre><code>const AllExamples = () =&gt; (
+  &lt;div className=&quot;dv-grid&quot;&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Строки списка&lt;/div&gt;&lt;List /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у каждой строки, кроме последней&lt;/div&gt;&lt;/div&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Между блоками&lt;/div&gt;&lt;Blocks /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у верхнего блока&lt;/div&gt;&lt;/div&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Так не делаем&lt;/div&gt;&lt;Wrong /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Отдельный слой-линия: лишний слой и промежуток с двух сторон&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="foundations-dictionary"
   class="card 
   has-error
@@ -2718,9 +2937,9 @@ export const Typography: StoryObj = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Словарь</h2>
       <div class="badges">
-        <label for="c-13-foundations-dictionary-err" class="badge err as-toggle">API error</label>
-        <label for="c-13-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-14-foundations-dictionary-err" class="badge err as-toggle">API error</label>
+        <label for="c-14-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2732,9 +2951,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-13-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-13-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-14-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2964,9 +3183,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-14-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-14-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-14-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-15-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-15-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-15-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2978,9 +3197,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-14-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-14-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-15-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4846,7 +5065,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">4</span>
+            <span class="group-count">5</span>
           </label>
           <div class="group-cards">
 <article
@@ -5215,14 +5434,233 @@ export const Typography: StoryObj = {
   
   no-doc-error"
   role="listitem"
+  aria-label="Разделитель">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Разделитель</h2>
+      <div class="badges">
+        <label for="c-error-2-foundations-divider-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-foundations-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-foundations-divider-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/foundations/Divider.stories.tsx">foundations-divider · ./src/foundations/Divider.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-foundations-divider-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-foundations-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-foundations-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+src/foundations/Divider.stories.tsx: (54:0)
+&gt; 54 | const meta: Meta = {
+     | ^
+
+./src/foundations/Divider.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Fragment } from &#39;react&#39;;
+import { ListItemCheckbox } from &#39;../components/ListItem/ListItem&#39;;
+import type { CheckboxChecked } from &#39;../components/Controls/Controls&#39;;
+import { useSynced } from &#39;../../.storybook/useSynced&#39;;
+import &#39;./divider.stories.css&#39;;
+
+/*
+ * Divider — правило, а не компонент (решение 09.12.2026): линия — обводка самого элемента
+ * на нужной стороне, толщина --platform-component-dimensions-divider-divider-thickness (1 px),
+ * цвет --divider. Отдельного React-компонента нет: в ките нет мастера, а в Storybook — только то, что есть в ките.
+ * Классы .dv-* — только для этой страницы.
+ */
+
+const names = [&#39;Гриша Г.&#39;, &#39;Соня К.&#39;, &#39;Кныш С.&#39;];
+
+/** Строка списка с чекбоксом и линией снизу (кроме последней) — нажимается */
+function LiveRow({ title, checked = &#39;no&#39;, line = true }: { title: string; checked?: CheckboxChecked; line?: boolean }) {
+  const [v, setV] = useSynced&lt;CheckboxChecked&gt;(checked);
+  return &lt;ListItemCheckbox className={line ? &#39;dv-line&#39; : undefined} title={title} checked={v} onChange={setV} /&gt;;
+}
+
+function List() {
+  return &lt;div className=&quot;dv-list&quot;&gt;{names.map((n, i) =&gt; &lt;LiveRow key={n} title={n} checked={i === 1 ? &#39;yes&#39; : &#39;no&#39;} /&gt;)}&lt;/div&gt;;
+}
+
+function Blocks() {
+  return (
+    &lt;div className=&quot;dv-blocks&quot;&gt;
+      {[&#39;Первый блок&#39;, &#39;Второй блок&#39;].map((t) =&gt; (
+        &lt;div key={t} className=&quot;dv-block dv-line&quot;&gt;
+          &lt;div className=&quot;text-body-small-bold&quot;&gt;{t}&lt;/div&gt;
+          &lt;div className=&quot;text-body-small-regular dv-muted&quot;&gt;Текст блока&lt;/div&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+/** Так не делаем: отдельный элемент-линия между строками + промежуток списка с двух сторон */
+function Wrong() {
+  return (
+    &lt;div className=&quot;dv-list dv-wrong&quot;&gt;
+      {names.map((n, i) =&gt; (
+        &lt;Fragment key={n}&gt;
+          &lt;LiveRow title={n} line={false} /&gt;
+          {i &lt; names.length - 1 &amp;&amp; &lt;div className=&quot;dv-separate-line&quot; aria-hidden /&gt;}
+        &lt;/Fragment&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Основа/Разделитель&#39;,
+  id: &#39;foundations-divider&#39;,
+  tags: [&#39;autodocs&#39;],
+  parameters: {
+    layout: &#39;padded&#39;,
+    controls: { disable: true },
+    actions: { disable: true },
+    interactions: { disable: true },
+    docs: {
+      description: {
+        component: [
+          &#39;Divider — тонкая линия между строками списка и между блоками. **Это не компонент, а правило:** линию рисуют обводкой на нужной стороне самого элемента, внутри него: размер элемента не меняется. Отдельный элемент-линию не вставляем — в раскладке (auto layout, flex) он добавляет лишний слой и промежуток с двух сторон.&#39;,
+          &#39;&#39;,
+          &#39;- **Толщина** — `divider_thickness`, 1 px на всех платформах. Исключение — нативные компоненты с линией 0,5: их рисует платформа.&#39;,
+          &#39;- **Цвет** — `divider` (светлая тема `space_cadet_9`, тёмная `white_9`).&#39;,
+          &#39;- **Где:** в списке — снизу у каждой строки, кроме последней; между блоками — снизу у верхнего блока. Линия на всю ширину элемента, максимальную ширину задаёт контейнер.&#39;,
+          &#39;- **Внутри мастер-компонентов** линия красится своим компонентным токеном (например, `bottom_sheet_divider`), который ссылается на `divider`.&#39;,
+          &#39;&#39;,
+          &#39;**В коде**&#39;,
+          &#39;&#39;,
+          &#39;- Web: у строки `box-shadow: inset 0 calc(-1 * var(--platform-component-dimensions-divider-divider-thickness)) 0 var(--divider);`, у последней — `none`. Как обводка Inside в Figma: линия не меняет высоту строки. `border-bottom` тоже допустим, но добавляет к высоте 1 px.&#39;,
+          &#39;- Android: `HorizontalDivider(thickness = divider_thickness, color = divider)` под строкой или `Modifier.drawBehind` у строки.&#39;,
+          &#39;- iOS: разделитель строки (`separator`) или линия `dividerThickness` снизу у строки, цвет `divider`.&#39;,
+          &#39;&#39;,
+          &#39;Figma: «🟢 Divider», витрина `29038:45`. Спецификация — `components/divider/README.md`.&#39;,
+        ].join(&#39;\n&#39;),
+      },
+    },
+  },
+};
+export default meta;
+type Story = StoryObj;
+
+/** Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются */
+export const ListRows: Story = { name: &#39;Строки списка&#39;, render: () =&gt; &lt;List /&gt; };
+
+/** Между блоками: линия снизу у верхнего блока */
+export const BetweenBlocks: Story = { name: &#39;Между блоками&#39;, render: () =&gt; &lt;Blocks /&gt; };
+
+/** Все примеры — для сверки с витриной Figma (PNG) */
+export const AllExamples: Story = {
+  name: &#39;Все примеры&#39;,
+  render: () =&gt; (
+    &lt;div className=&quot;dv-grid&quot;&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Строки списка&lt;/div&gt;&lt;List /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у каждой строки, кроме последней&lt;/div&gt;&lt;/div&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Между блоками&lt;/div&gt;&lt;Blocks /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у верхнего блока&lt;/div&gt;&lt;/div&gt;
+      &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Так не делаем&lt;/div&gt;&lt;Wrong /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Отдельный слой-линия: лишний слой и промежуток с двух сторон&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  ),
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Fragment } from 'react';
+import { ListItemCheckbox } from '../components/ListItem/ListItem';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Строки списка</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются</div>
+              <pre><code>const ListRows = () =&gt; &lt;List /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Между блоками</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Между блоками: линия снизу у верхнего блока</div>
+              <pre><code>const BetweenBlocks = () =&gt; &lt;Blocks /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Все примеры</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Все примеры — для сверки с витриной Figma (PNG)</div>
+              <pre><code>const AllExamples = () =&gt; (
+  &lt;div className=&quot;dv-grid&quot;&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Строки списка&lt;/div&gt;&lt;List /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у каждой строки, кроме последней&lt;/div&gt;&lt;/div&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Между блоками&lt;/div&gt;&lt;Blocks /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Обводка снизу у верхнего блока&lt;/div&gt;&lt;/div&gt;
+    &lt;div className=&quot;dv-col&quot;&gt;&lt;div className=&quot;text-caption-bold dv-muted&quot;&gt;Так не делаем&lt;/div&gt;&lt;Wrong /&gt;&lt;div className=&quot;text-caption-regular dv-muted&quot;&gt;Отдельный слой-линия: лишний слой и промежуток с двух сторон&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
   aria-label="Словарь">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Словарь</h2>
       <div class="badges">
-        <label for="c-error-2-foundations-dictionary-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-2-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-3-foundations-dictionary-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-3-foundations-dictionary-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-3-foundations-dictionary-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5234,9 +5672,9 @@ export const Typography: StoryObj = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-3-foundations-dictionary-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-3-foundations-dictionary-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-3-foundations-dictionary-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5466,9 +5904,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Цвета</h2>
       <div class="badges">
-        <label for="c-error-3-foundations-colors-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-3-foundations-colors-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-3-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-4-foundations-colors-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-4-foundations-colors-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-4-foundations-colors-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5480,9 +5918,9 @@ import { InputField } from '../components/InputField/InputField';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-3-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-3-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-3-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-4-foundations-colors-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-4-foundations-colors-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-4-foundations-colors-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

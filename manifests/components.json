@@ -406,6 +406,37 @@
       ],
       "import": "import { Icon } from '../icons';\nimport { InputField } from '../components/InputField/InputField';"
     },
+    "foundations-divider": {
+      "id": "foundations-divider",
+      "path": "./src/foundations/Divider.stories.tsx",
+      "name": "Разделитель",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/foundations/Divider.stories.tsx: (54:0)\n> 54 | const meta: Meta = {\n     | ^\n\n./src/foundations/Divider.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Fragment } from 'react';\nimport { ListItemCheckbox } from '../components/ListItem/ListItem';\nimport type { CheckboxChecked } from '../components/Controls/Controls';\nimport { useSynced } from '../../.storybook/useSynced';\nimport './divider.stories.css';\n\n/*\n * Divider — правило, а не компонент (решение 09.12.2026): линия — обводка самого элемента\n * на нужной стороне, толщина --platform-component-dimensions-divider-divider-thickness (1 px),\n * цвет --divider. Отдельного React-компонента нет: в ките нет мастера, а в Storybook — только то, что есть в ките.\n * Классы .dv-* — только для этой страницы.\n */\n\nconst names = ['Гриша Г.', 'Соня К.', 'Кныш С.'];\n\n/** Строка списка с чекбоксом и линией снизу (кроме последней) — нажимается */\nfunction LiveRow({ title, checked = 'no', line = true }: { title: string; checked?: CheckboxChecked; line?: boolean }) {\n  const [v, setV] = useSynced<CheckboxChecked>(checked);\n  return <ListItemCheckbox className={line ? 'dv-line' : undefined} title={title} checked={v} onChange={setV} />;\n}\n\nfunction List() {\n  return <div className=\"dv-list\">{names.map((n, i) => <LiveRow key={n} title={n} checked={i === 1 ? 'yes' : 'no'} />)}</div>;\n}\n\nfunction Blocks() {\n  return (\n    <div className=\"dv-blocks\">\n      {['Первый блок', 'Второй блок'].map((t) => (\n        <div key={t} className=\"dv-block dv-line\">\n          <div className=\"text-body-small-bold\">{t}</div>\n          <div className=\"text-body-small-regular dv-muted\">Текст блока</div>\n        </div>\n      ))}\n    </div>\n  );\n}\n\n/** Так не делаем: отдельный элемент-линия между строками + промежуток списка с двух сторон */\nfunction Wrong() {\n  return (\n    <div className=\"dv-list dv-wrong\">\n      {names.map((n, i) => (\n        <Fragment key={n}>\n          <LiveRow title={n} line={false} />\n          {i < names.length - 1 && <div className=\"dv-separate-line\" aria-hidden />}\n        </Fragment>\n      ))}\n    </div>\n  );\n}\n\nconst meta: Meta = {\n  title: 'Основа/Разделитель',\n  id: 'foundations-divider',\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    controls: { disable: true },\n    actions: { disable: true },\n    interactions: { disable: true },\n    docs: {\n      description: {\n        component: [\n          'Divider — тонкая линия между строками списка и между блоками. **Это не компонент, а правило:** линию рисуют обводкой на нужной стороне самого элемента, внутри него: размер элемента не меняется. Отдельный элемент-линию не вставляем — в раскладке (auto layout, flex) он добавляет лишний слой и промежуток с двух сторон.',\n          '',\n          '- **Толщина** — `divider_thickness`, 1 px на всех платформах. Исключение — нативные компоненты с линией 0,5: их рисует платформа.',\n          '- **Цвет** — `divider` (светлая тема `space_cadet_9`, тёмная `white_9`).',\n          '- **Где:** в списке — снизу у каждой строки, кроме последней; между блоками — снизу у верхнего блока. Линия на всю ширину элемента, максимальную ширину задаёт контейнер.',\n          '- **Внутри мастер-компонентов** линия красится своим компонентным токеном (например, `bottom_sheet_divider`), который ссылается на `divider`.',\n          '',\n          '**В коде**',\n          '',\n          '- Web: у строки `box-shadow: inset 0 calc(-1 * var(--platform-component-dimensions-divider-divider-thickness)) 0 var(--divider);`, у последней — `none`. Как обводка Inside в Figma: линия не меняет высоту строки. `border-bottom` тоже допустим, но добавляет к высоте 1 px.',\n          '- Android: `HorizontalDivider(thickness = divider_thickness, color = divider)` под строкой или `Modifier.drawBehind` у строки.',\n          '- iOS: разделитель строки (`separator`) или линия `dividerThickness` снизу у строки, цвет `divider`.',\n          '',\n          'Figma: «🟢 Divider», витрина `29038:45`. Спецификация — `components/divider/README.md`.',\n        ].join('\\n'),\n      },\n    },\n  },\n};\nexport default meta;\ntype Story = StoryObj;\n\n/** Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются */\nexport const ListRows: Story = { name: 'Строки списка', render: () => <List /> };\n\n/** Между блоками: линия снизу у верхнего блока */\nexport const BetweenBlocks: Story = { name: 'Между блоками', render: () => <Blocks /> };\n\n/** Все примеры — для сверки с витриной Figma (PNG) */\nexport const AllExamples: Story = {\n  name: 'Все примеры',\n  render: () => (\n    <div className=\"dv-grid\">\n      <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Строки списка</div><List /><div className=\"text-caption-regular dv-muted\">Обводка снизу у каждой строки, кроме последней</div></div>\n      <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Между блоками</div><Blocks /><div className=\"text-caption-regular dv-muted\">Обводка снизу у верхнего блока</div></div>\n      <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Так не делаем</div><Wrong /><div className=\"text-caption-regular dv-muted\">Отдельный слой-линия: лишний слой и промежуток с двух сторон</div></div>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "foundations-divider--list-rows",
+          "name": "Строки списка",
+          "snippet": "const ListRows = () => <List />;",
+          "description": "Строки списка: линия снизу у каждой строки, кроме последней. Строки нажимаются"
+        },
+        {
+          "id": "foundations-divider--between-blocks",
+          "name": "Между блоками",
+          "snippet": "const BetweenBlocks = () => <Blocks />;",
+          "description": "Между блоками: линия снизу у верхнего блока"
+        },
+        {
+          "id": "foundations-divider--all-examples",
+          "name": "Все примеры",
+          "snippet": "const AllExamples = () => (\n  <div className=\"dv-grid\">\n    <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Строки списка</div><List /><div className=\"text-caption-regular dv-muted\">Обводка снизу у каждой строки, кроме последней</div></div>\n    <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Между блоками</div><Blocks /><div className=\"text-caption-regular dv-muted\">Обводка снизу у верхнего блока</div></div>\n    <div className=\"dv-col\"><div className=\"text-caption-bold dv-muted\">Так не делаем</div><Wrong /><div className=\"text-caption-regular dv-muted\">Отдельный слой-линия: лишний слой и промежуток с двух сторон</div></div>\n  </div>\n);",
+          "description": "Все примеры — для сверки с витриной Figma (PNG)"
+        }
+      ],
+      "import": "import { Fragment } from 'react';\nimport { ListItemCheckbox } from '../components/ListItem/ListItem';"
+    },
     "foundations-icons": {
       "id": "foundations-icons",
       "path": "./src/foundations/Icons.stories.tsx",
@@ -454,6 +485,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 234
+    "durationMs": 252
   }
 }
