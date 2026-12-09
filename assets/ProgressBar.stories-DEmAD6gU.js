@@ -1,0 +1,29 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t}from"./iframe-CV1xfgze.js";import{n,t as r}from"./Button-Dn0gLUuk.js";import{n as i,t as a}from"./useSynced-B3d96aWv.js";function o({progress:e,size:t=`m`,shape:n=`pill`,variant:r=`success`,label:i,className:a,...o}){let c=Math.max(0,Math.min(100,e));return(0,s.jsxs)(`div`,{role:`progressbar`,"aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":Math.round(c),"aria-valuetext":i,className:[`uchi-progress`,`uchi-progress--${t}`,`uchi-progress--${n}`,`uchi-progress--${r}`,a].filter(Boolean).join(` `),...o,children:[(0,s.jsx)(`span`,{className:`uchi-progress__fill`,style:{width:`${c}%`}}),t===`m`&&i&&(0,s.jsx)(`span`,{className:`uchi-progress__label text-caption-bold`,children:i})]})}var s;function c(){return(c=e((()=>{s=t()})))()}function l(e){let[t,n]=i(e.progress);return(0,u.jsxs)(`div`,{className:`pb-row`,children:[(0,u.jsx)(o,{...e,progress:t,label:e.size===`s`?void 0:e.label??`${t}%`}),(0,u.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,u.jsx)(r,{size:`s`,variant:`secondary`,label:`−10`,onClick:()=>n(Math.max(0,t-10))}),(0,u.jsx)(r,{size:`s`,variant:`secondary`,label:`+10`,onClick:()=>n(Math.min(100,t+10))})]})]})}var u,d,f,p,m,h,g;function _(){return(_=e((()=>{c(),n(),a(),u=t(),d=[`success`,`warning`,`error`,`neutral`],f={title:`Компоненты/Progress bar`,id:`components-progress-bar`,component:o,tags:[`autodocs`],parameters:{layout:`padded`,actions:{disable:!0},interactions:{disable:!0},docs:{description:{component:"Шкала прогресса. iOS — LabelProgressBar.\n\n**Size** `m` — с текстом внутри (высота 20 в мобилке, 24 в вебе), `s` — тонкая шкала 8 без текста; подпись к ней ставят снаружи. **Shape** `pill` / `square`.\n\n**Variant** — цвет заполнения: `success` — хороший результат и обычный прогресс, `warning` — средний, `error` — плохой, `neutral` — значение без оценки, для сравнения (например, «другие ученики»).\n\nТянется по ширине контейнера, не шире 600. Figma: «🟢 Progress bar». Спецификация — `components/progress-bar/README.md`."}}},argTypes:{progress:{control:{type:`range`,min:0,max:100,step:10},description:"Figma `Progress`"},size:{control:`inline-radio`,options:[`m`,`s`],description:"Figma `Size`"},shape:{control:`inline-radio`,options:[`pill`,`square`],description:"Figma `Shape`"},variant:{control:`inline-radio`,options:d,description:"Figma `Variant` (вложенное заполнение)"},label:{control:`text`,description:"Figma `Label` — только у `m`"}},args:{progress:40,size:`m`,shape:`pill`,variant:`success`}},p={name:`Песочница`,render:e=>(0,u.jsx)(l,{...e})},m={name:`Все варианты`,render:()=>(0,u.jsx)(`div`,{className:`pb-grid`,children:[`m`,`s`].flatMap(e=>[`pill`,`square`].map(t=>(0,u.jsx)(`div`,{style:{display:`contents`},children:d.map(n=>(0,u.jsxs)(`div`,{className:`pb-row`,style:{width:200},children:[(0,u.jsx)(`h4`,{className:`text-caption`,children:`${e} · ${t} · ${n}`}),(0,u.jsx)(o,{progress:50,size:e,shape:t,variant:n,label:e===`m`?`50%`:void 0})]},n))},e+t)))})},h={name:`Как в продукте`,render:()=>(0,u.jsx)(`div`,{className:`pb-card`,children:[[`Ваш ребёнок`,40,`error`],[`Другие ученики`,72,`neutral`],[`Ваш ребёнок`,60,`warning`],[`Другие ученики`,72,`neutral`]].map(([e,t,n],r)=>(0,u.jsxs)(`div`,{className:`pb-row`,children:[(0,u.jsxs)(`div`,{className:`pb-head`,children:[(0,u.jsx)(`span`,{className:`text-body-small`,children:e}),(0,u.jsxs)(`span`,{className:`text-body-small-bold`,children:[t,`%`]})]}),(0,u.jsx)(o,{progress:t,size:`s`,variant:n,"aria-label":`${e}: ${t}%`})]},r))})},g=[`Playground`,`AllVariants`,`InProduct`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{ name: 'Песочница', render: (args) => <LiveBar {...args} /> }`,...p.parameters?.docs?.source},description:{story:`Меняй свойства в панели или нажимай «−10 / +10»`,...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  name: 'Все варианты',
+  render: () => (
+    <div className="pb-grid">
+      {(['m', 's'] as const).flatMap((size) => (['pill', 'square'] as const).map((shape) => (
+        <div key={size + shape} style={{ display: 'contents' }}>
+          {variants.map((v) => (
+            <div key={v} className="pb-row" style={{ width: 200 }}>
+              <h4 className="text-caption">{\`\${size} · \${shape} · \${v}\`}</h4>
+              <ProgressBar progress={50} size={size} shape={shape} variant={v} label={size === 'm' ? '50%' : undefined} />
+            </div>
+          ))}
+        </div>
+      )))}
+    </div>
+  ),
+}`,...m.parameters?.docs?.source},description:{story:`Сетка для сверки с Figma: размеры, формы и цвета на 50 %`,...m.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  name: 'Как в продукте',
+  render: () => (
+    <div className="pb-card">
+      {[['Ваш ребёнок', 40, 'error'], ['Другие ученики', 72, 'neutral'], ['Ваш ребёнок', 60, 'warning'], ['Другие ученики', 72, 'neutral']].map(([t, p, v], i) => (
+        <div key={i} className="pb-row">
+          <div className="pb-head"><span className="text-body-small">{t}</span><span className="text-body-small-bold">{p}%</span></div>
+          <ProgressBar progress={p as number} size="s" variant={v as ProgressBarVariant} aria-label={\`\${t}: \${p}%\`} />
+        </div>
+      ))}
+    </div>
+  ),
+}`,...h.parameters?.docs?.source},description:{story:"Как в продукте: результат ребёнка с оценкой цветом и значение для сравнения — `neutral`",...h.parameters?.docs?.description}}}})))()}_();export{m as AllVariants,h as InProduct,p as Playground,g as __namedExportsOrder,f as default};
