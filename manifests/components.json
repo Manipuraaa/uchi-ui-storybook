@@ -250,7 +250,7 @@
         {
           "id": "components-logo--all-variants",
           "name": "Все варианты",
-          "snippet": "const AllVariants = () => <div className=\"logo-grid\">\n  <Logo title=\"Учи.ру\" />\n</div>;",
+          "snippet": "const AllVariants = () => <div className=\"logo-grid\">\n  <Logo />\n</div>;",
           "description": "Сетка для сверки с Figma: базовый размер, светлая/тёмная тема — через свитчер темы сверху"
         },
         {
@@ -578,6 +578,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 178
+    "durationMs": 148
   }
 }
