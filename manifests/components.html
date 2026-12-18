@@ -2340,9 +2340,11 @@ import { PageIndicator, SliderSwitcher } from './SliderSwitcher';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как в продукте: баннер-слайдер с пагинацией снизу</div>
+              <div class="hint">Как в продукте: баннер-слайдер с пагинацией снизу.
+Баннер — всегда цветная картинка, не зависит от темы приложения, поэтому точки — как на тёмном фоне
+(`data-theme=&quot;dark&quot;` на обёртке) независимо от переключателя темы страницы.</div>
               <pre><code>const InProduct = () =&gt; (
-  &lt;div className=&quot;ss-banner&quot;&gt;
+  &lt;div className=&quot;ss-banner&quot; data-theme=&quot;dark&quot;&gt;
     &lt;div className=&quot;ss-banner__image&quot; /&gt;
     &lt;div className=&quot;ss-banner__dots&quot;&gt;
       &lt;SliderSwitcher count={4} active={2} platform=&quot;ios&quot; /&gt;
@@ -5759,9 +5761,11 @@ import { PageIndicator, SliderSwitcher } from './SliderSwitcher';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как в продукте: баннер-слайдер с пагинацией снизу</div>
+              <div class="hint">Как в продукте: баннер-слайдер с пагинацией снизу.
+Баннер — всегда цветная картинка, не зависит от темы приложения, поэтому точки — как на тёмном фоне
+(`data-theme=&quot;dark&quot;` на обёртке) независимо от переключателя темы страницы.</div>
               <pre><code>const InProduct = () =&gt; (
-  &lt;div className=&quot;ss-banner&quot;&gt;
+  &lt;div className=&quot;ss-banner&quot; data-theme=&quot;dark&quot;&gt;
     &lt;div className=&quot;ss-banner__image&quot; /&gt;
     &lt;div className=&quot;ss-banner__dots&quot;&gt;
       &lt;SliderSwitcher count={4} active={2} platform=&quot;ios&quot; /&gt;

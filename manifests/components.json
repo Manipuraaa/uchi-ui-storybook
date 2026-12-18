@@ -355,8 +355,8 @@
         {
           "id": "components-slider-switcher--in-product",
           "name": "Как в продукте",
-          "snippet": "const InProduct = () => (\n  <div className=\"ss-banner\">\n    <div className=\"ss-banner__image\" />\n    <div className=\"ss-banner__dots\">\n      <SliderSwitcher count={4} active={2} platform=\"ios\" />\n    </div>\n  </div>\n);",
-          "description": "Как в продукте: баннер-слайдер с пагинацией снизу"
+          "snippet": "const InProduct = () => (\n  <div className=\"ss-banner\" data-theme=\"dark\">\n    <div className=\"ss-banner__image\" />\n    <div className=\"ss-banner__dots\">\n      <SliderSwitcher count={4} active={2} platform=\"ios\" />\n    </div>\n  </div>\n);",
+          "description": "Как в продукте: баннер-слайдер с пагинацией снизу.\nБаннер — всегда цветная картинка, не зависит от темы приложения, поэтому точки — как на тёмном фоне\n(`data-theme=\"dark\"` на обёртке) независимо от переключателя темы страницы."
         }
       ],
       "import": "import { Button } from '../Button/Button';\nimport { PageIndicator, SliderSwitcher } from './SliderSwitcher';"
@@ -646,6 +646,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 201
+    "durationMs": 177
   }
 }
