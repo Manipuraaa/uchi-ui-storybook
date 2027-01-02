@@ -75,7 +75,8 @@
         {
           "id": "components-button--with-icons",
           "name": "С иконками",
-          "snippet": "const WithIcons = () => (\n  <div className=\"bs-col\">\n    {sizes.map((size) => (\n      <div className=\"bs-row\" key={size}>\n        <Button size={size} label=\"Кнопка\" iconLeft={<Icon name=\"ic_plus\" />} />\n        <Button size={size} label=\"Кнопка\" iconRight={<Icon name=\"ic_arrow_right\" />} />\n        <Button size={size} label=\"Кнопка\" iconLeft={<Icon name=\"ic_plus\" />} iconRight={<Icon name=\"ic_arrow_right\" />} />\n        <Button size={size} icon={<Icon name=\"ic_edit\" />} aria-label=\"Изменить\" />\n      </div>\n    ))}\n  </div>\n);"
+          "snippet": "const WithIcons = () => (\n  <div className=\"bs-col\">\n    {sizes.map((size) => (\n      <div className=\"bs-row\" key={size}>\n        <Button size={size} label=\"Кнопка\" iconLeft={<Icon name=\"ic_plus\" />} />\n        <Button size={size} label=\"Кнопка\" iconRight={<Icon name=\"ic_arrow_right\" />} />\n        <Button size={size} icon={<Icon name=\"ic_edit\" />} aria-label=\"Изменить\" />\n      </div>\n    ))}\n  </div>\n);",
+          "description": "Иконка — только с одной стороны: слева или справа"
         },
         {
           "id": "components-button--all-variants",
@@ -714,6 +715,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 170
+    "durationMs": 184
   }
 }
