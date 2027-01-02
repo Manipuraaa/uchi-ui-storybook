@@ -1415,7 +1415,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               
               <div class="hint">Как набор в Figma. Дропдауны настоящие — можно выбирать</div>
               <pre><code>const AllStates = () =&gt; (
-  &lt;div className=&quot;if-wide&quot; style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
+  &lt;div className=&quot;if-wide if-stack&quot;&gt;
     {states.map((state) =&gt; (
       &lt;Dropdown
         key={state}
@@ -1527,17 +1527,19 @@ import { InputField } from './InputField';</code></pre>
               </div>
               
               <div class="hint">Живое поле: нажми и введи текст</div>
-              <pre><code>const Playground = (args) =&gt; &lt;div className={args.variant === &#39;on_color&#39; ? &#39;bs-on-color-bg if-wide&#39; : &#39;if-wide&#39;}&gt;
-  &lt;InputField
-    variant=&quot;primary&quot;
-    type=&quot;default&quot;
-    label=&quot;Подпись&quot;
-    caption=&quot;Подсказка&quot;
-    placeholder=&quot;+7 (000) 000-00-00&quot;
-    error={false}
-    disabled={false}
-    icon=&quot;ic_search&quot;
-  /&gt;
+              <pre><code>const Playground = (args) =&gt; &lt;div className={args.variant === &#39;on_color&#39; ? &#39;if-plate&#39; : undefined}&gt;
+  &lt;div className=&quot;if-wide&quot;&gt;
+    &lt;InputField
+      variant=&quot;primary&quot;
+      type=&quot;default&quot;
+      label=&quot;Подпись&quot;
+      caption=&quot;Подсказка&quot;
+      placeholder=&quot;+7 (000) 000-00-00&quot;
+      error={false}
+      disabled={false}
+      icon=&quot;ic_search&quot;
+    /&gt;
+  &lt;/div&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -1547,7 +1549,7 @@ import { InputField } from './InputField';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить</div>
+              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type (по два в ряд). В поля можно вводить</div>
               <pre><code>const AllPrimary = () =&gt; &lt;Grid variant=&quot;primary&quot; /&gt;;</code></pre>
               
             </div>
@@ -1570,8 +1572,12 @@ import { InputField } from './InputField';</code></pre>
               <div class="hint">on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты</div>
               <pre><code>const OnPicture = () =&gt; (
   &lt;div className=&quot;if-picture&quot;&gt;
-    &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
-    &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+    &lt;div className=&quot;if-wide&quot;&gt;
+      &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;if-wide&quot;&gt;
+      &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -5117,7 +5123,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
               
               <div class="hint">Как набор в Figma. Дропдауны настоящие — можно выбирать</div>
               <pre><code>const AllStates = () =&gt; (
-  &lt;div className=&quot;if-wide&quot; style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
+  &lt;div className=&quot;if-wide if-stack&quot;&gt;
     {states.map((state) =&gt; (
       &lt;Dropdown
         key={state}
@@ -5229,17 +5235,19 @@ import { InputField } from './InputField';</code></pre>
               </div>
               
               <div class="hint">Живое поле: нажми и введи текст</div>
-              <pre><code>const Playground = (args) =&gt; &lt;div className={args.variant === &#39;on_color&#39; ? &#39;bs-on-color-bg if-wide&#39; : &#39;if-wide&#39;}&gt;
-  &lt;InputField
-    variant=&quot;primary&quot;
-    type=&quot;default&quot;
-    label=&quot;Подпись&quot;
-    caption=&quot;Подсказка&quot;
-    placeholder=&quot;+7 (000) 000-00-00&quot;
-    error={false}
-    disabled={false}
-    icon=&quot;ic_search&quot;
-  /&gt;
+              <pre><code>const Playground = (args) =&gt; &lt;div className={args.variant === &#39;on_color&#39; ? &#39;if-plate&#39; : undefined}&gt;
+  &lt;div className=&quot;if-wide&quot;&gt;
+    &lt;InputField
+      variant=&quot;primary&quot;
+      type=&quot;default&quot;
+      label=&quot;Подпись&quot;
+      caption=&quot;Подсказка&quot;
+      placeholder=&quot;+7 (000) 000-00-00&quot;
+      error={false}
+      disabled={false}
+      icon=&quot;ic_search&quot;
+    /&gt;
+  &lt;/div&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -5249,7 +5257,7 @@ import { InputField } from './InputField';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить</div>
+              <div class="hint">Как сетка набора в Figma: строки — State, столбцы — Type (по два в ряд). В поля можно вводить</div>
               <pre><code>const AllPrimary = () =&gt; &lt;Grid variant=&quot;primary&quot; /&gt;;</code></pre>
               
             </div>
@@ -5272,8 +5280,12 @@ import { InputField } from './InputField';</code></pre>
               <div class="hint">on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты</div>
               <pre><code>const OnPicture = () =&gt; (
   &lt;div className=&quot;if-picture&quot;&gt;
-    &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
-    &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+    &lt;div className=&quot;if-wide&quot;&gt;
+      &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;if-wide&quot;&gt;
+      &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 );</code></pre>
               

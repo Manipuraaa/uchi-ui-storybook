@@ -152,7 +152,7 @@
         {
           "id": "components-dropdown--all-states",
           "name": "Все состояния",
-          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown\n        key={state}\n        // наведение показано статично; остальные — живые\n        state={state.startsWith('hover') ? state : undefined}\n        label=\"Подпись\"\n        caption=\"Подсказка\"\n        options={gridOptions}\n        defaultValue={state.endsWith('empty') ? undefined : 't'}\n        error={state === 'error_filled'}\n        disabled={state === 'disabled_filled'}\n      />\n    ))}\n  </div>\n);",
+          "snippet": "const AllStates = () => (\n  <div className=\"if-wide if-stack\">\n    {states.map((state) => (\n      <Dropdown\n        key={state}\n        // наведение показано статично; остальные — живые\n        state={state.startsWith('hover') ? state : undefined}\n        label=\"Подпись\"\n        caption=\"Подсказка\"\n        options={gridOptions}\n        defaultValue={state.endsWith('empty') ? undefined : 't'}\n        error={state === 'error_filled'}\n        disabled={state === 'disabled_filled'}\n      />\n    ))}\n  </div>\n);",
           "description": "Как набор в Figma. Дропдауны настоящие — можно выбирать"
         }
       ],
@@ -171,14 +171,14 @@
         {
           "id": "components-input-field--playground",
           "name": "Песочница",
-          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'bs-on-color-bg if-wide' : 'if-wide'}>\n  <InputField\n    variant=\"primary\"\n    type=\"default\"\n    label=\"Подпись\"\n    caption=\"Подсказка\"\n    placeholder=\"+7 (000) 000-00-00\"\n    error={false}\n    disabled={false}\n    icon=\"ic_search\"\n  />\n</div>;",
+          "snippet": "const Playground = (args) => <div className={args.variant === 'on_color' ? 'if-plate' : undefined}>\n  <div className=\"if-wide\">\n    <InputField\n      variant=\"primary\"\n      type=\"default\"\n      label=\"Подпись\"\n      caption=\"Подсказка\"\n      placeholder=\"+7 (000) 000-00-00\"\n      error={false}\n      disabled={false}\n      icon=\"ic_search\"\n    />\n  </div>\n</div>;",
           "description": "Живое поле: нажми и введи текст"
         },
         {
           "id": "components-input-field--all-primary",
           "name": "Все варианты: primary",
           "snippet": "const AllPrimary = () => <Grid variant=\"primary\" />;",
-          "description": "Как сетка набора в Figma: строки — State, столбцы — Type. В поля можно вводить"
+          "description": "Как сетка набора в Figma: строки — State, столбцы — Type (по два в ряд). В поля можно вводить"
         },
         {
           "id": "components-input-field--all-on-color",
@@ -188,7 +188,7 @@
         {
           "id": "components-input-field--on-picture",
           "name": "on_color на картинке",
-          "snippet": "const OnPicture = () => (\n  <div className=\"if-picture\">\n    <InputField variant=\"on_color\" label=\"Логин\" />\n    <InputField variant=\"on_color\" label=\"Пароль\" type=\"password\" defaultValue=\"12345678\" />\n  </div>\n);",
+          "snippet": "const OnPicture = () => (\n  <div className=\"if-picture\">\n    <div className=\"if-wide\">\n      <InputField variant=\"on_color\" label=\"Логин\" />\n    </div>\n    <div className=\"if-wide\">\n      <InputField variant=\"on_color\" label=\"Пароль\" type=\"password\" defaultValue=\"12345678\" />\n    </div>\n  </div>\n);",
           "description": "on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты"
         }
       ],
@@ -714,6 +714,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 242
+    "durationMs": 170
   }
 }
