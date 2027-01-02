@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">23/23 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">23/23 infos</a><span class="filter-pill ok" aria-disabled="true">70 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">23/23 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">23/23 infos</a><span class="filter-pill ok" aria-disabled="true">71 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -1419,10 +1419,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     {states.map((state) =&gt; (
       &lt;Dropdown
         key={state}
+        // наведение показано статично; остальные — живые
+        state={state.startsWith(&#39;hover&#39;) ? state : undefined}
         label=&quot;Подпись&quot;
         caption=&quot;Подсказка&quot;
         options={gridOptions}
-        defaultValue={state === &#39;empty&#39; ? undefined : &#39;t&#39;}
+        defaultValue={state.endsWith(&#39;empty&#39;) ? undefined : &#39;t&#39;}
         error={state === &#39;error_filled&#39;}
         disabled={state === &#39;disabled_filled&#39;}
       /&gt;
@@ -1453,7 +1455,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
       <div class="badges">
         <label for="c-5-components-input-field-err" class="badge err as-toggle">API error</label>
         <label for="c-5-components-input-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-components-input-field-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-5-components-input-field-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -1557,6 +1559,21 @@ import { InputField } from './InputField';</code></pre>
               
               
               <pre><code>const AllOnColor = () =&gt; &lt;Grid variant=&quot;on_color&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">on_color на картинке</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты</div>
+              <pre><code>const OnPicture = () =&gt; (
+  &lt;div className=&quot;if-picture&quot;&gt;
+    &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
+    &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -5104,10 +5121,12 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     {states.map((state) =&gt; (
       &lt;Dropdown
         key={state}
+        // наведение показано статично; остальные — живые
+        state={state.startsWith(&#39;hover&#39;) ? state : undefined}
         label=&quot;Подпись&quot;
         caption=&quot;Подсказка&quot;
         options={gridOptions}
-        defaultValue={state === &#39;empty&#39; ? undefined : &#39;t&#39;}
+        defaultValue={state.endsWith(&#39;empty&#39;) ? undefined : &#39;t&#39;}
         error={state === &#39;error_filled&#39;}
         disabled={state === &#39;disabled_filled&#39;}
       /&gt;
@@ -5138,7 +5157,7 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
       <div class="badges">
         <label for="c-error-5-components-input-field-err" class="badge err as-toggle">API error</label>
         <label for="c-error-5-components-input-field-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-5-components-input-field-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-5-components-input-field-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -5242,6 +5261,21 @@ import { InputField } from './InputField';</code></pre>
               
               
               <pre><code>const AllOnColor = () =&gt; &lt;Grid variant=&quot;on_color&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">on_color на картинке</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты</div>
+              <pre><code>const OnPicture = () =&gt; (
+  &lt;div className=&quot;if-picture&quot;&gt;
+    &lt;InputField variant=&quot;on_color&quot; label=&quot;Логин&quot; /&gt;
+    &lt;InputField variant=&quot;on_color&quot; label=&quot;Пароль&quot; type=&quot;password&quot; defaultValue=&quot;12345678&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>

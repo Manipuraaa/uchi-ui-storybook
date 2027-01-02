@@ -152,7 +152,7 @@
         {
           "id": "components-dropdown--all-states",
           "name": "Все состояния",
-          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown\n        key={state}\n        label=\"Подпись\"\n        caption=\"Подсказка\"\n        options={gridOptions}\n        defaultValue={state === 'empty' ? undefined : 't'}\n        error={state === 'error_filled'}\n        disabled={state === 'disabled_filled'}\n      />\n    ))}\n  </div>\n);",
+          "snippet": "const AllStates = () => (\n  <div className=\"if-wide\" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {states.map((state) => (\n      <Dropdown\n        key={state}\n        // наведение показано статично; остальные — живые\n        state={state.startsWith('hover') ? state : undefined}\n        label=\"Подпись\"\n        caption=\"Подсказка\"\n        options={gridOptions}\n        defaultValue={state.endsWith('empty') ? undefined : 't'}\n        error={state === 'error_filled'}\n        disabled={state === 'disabled_filled'}\n      />\n    ))}\n  </div>\n);",
           "description": "Как набор в Figma. Дропдауны настоящие — можно выбирать"
         }
       ],
@@ -184,6 +184,12 @@
           "id": "components-input-field--all-on-color",
           "name": "Все варианты: on_color",
           "snippet": "const AllOnColor = () => <Grid variant=\"on_color\" />;"
+        },
+        {
+          "id": "components-input-field--on-picture",
+          "name": "on_color на картинке",
+          "snippet": "const OnPicture = () => (\n  <div className=\"if-picture\">\n    <InputField variant=\"on_color\" label=\"Логин\" />\n    <InputField variant=\"on_color\" label=\"Пароль\" type=\"password\" defaultValue=\"12345678\" />\n  </div>\n);",
+          "description": "on_color на картинке: наведи курсор — поле берёт её оттенок, детали под ним размыты"
         }
       ],
       "import": "import { Icon } from '../../icons';\nimport { InputField } from './InputField';"
@@ -708,6 +714,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 218
+    "durationMs": 186
   }
 }
